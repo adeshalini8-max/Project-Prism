@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Project Prism | Practical sessions and live demos on campus</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&family=Outfit:wght@600;800&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* EDIT COLOURS HERE */
+:root{--bg:#f7f9fc;--card:#fff;--ink:#1b1f4b;--muted:#545a7a;--line:#dde2ee;--indigo:#3f3cbb;--teal:#0f8f88;--amber:#e8a317}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:18px/1.6 "Source Sans 3",system-ui,sans-serif}
+h1,h2,h3{font-family:Sora,system-ui,sans-serif;line-height:1.2}
+h1{font-size:clamp(2.1rem,5vw,3.5rem)}
+h2{font-size:clamp(1.6rem,3vw,2.2rem);margin-bottom:12px}
+h3{font-size:1.15rem;margin-bottom:8px}
+a{color:var(--indigo)}
+.wrap{max-width:1100px;margin:auto;padding:0 22px}
+section{padding:72px 0;scroll-margin-top:20px}
+.lead{color:var(--muted);max-width:60ch}
+nav{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;padding-top:20px;padding-bottom:20px}
+nav strong{font:700 1.2rem Sora,sans-serif;margin-right:auto}
+nav a{color:var(--ink);text-decoration:none}
+.grid{display:grid;gap:24px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));margin-top:32px}
+.hero{display:grid;gap:40px;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));align-items:center}
+.hero p{margin:20px 0 28px}
+.btn{display:inline-block;padding:12px 22px;border-radius:8px;border:2px solid var(--indigo);background:var(--indigo);color:#fff;font:600 1rem "Source Sans 3",sans-serif;text-decoration:none;cursor:pointer;margin:0 8px 8px 0}
+.btn.alt{background:transparent;color:var(--indigo)}
+:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+svg{width:100%;height:auto}
+.steps{counter-reset:s;list-style:none;padding:0}
+.steps li{counter-increment:s;border-top:4px solid var(--indigo);padding-top:16px}
+.steps li:nth-child(2){border-color:var(--teal)}
+.steps li:nth-child(3){border-color:var(--amber)}
+.steps h3::before{content:counter(s) ". "}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.body{padding:20px}
+.photo{aspect-ratio:4/3;background:linear-gradient(135deg,#e7e6fb,#dcf3f1);display:grid;place-items:center;position:relative;color:#1b1f4b;text-align:center}
+.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+figcaption,.meta{font-size:.95rem;color:var(--muted)}
+figcaption{padding:10px 20px 0}
+.filters{margin-top:24px}
+.filters button[aria-pressed="false"]{background:transparent;color:var(--indigo)}
+summary{cursor:pointer;font-weight:600;color:var(--indigo)}
+form{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));margin-top:28px}
+label{font-weight:600}
+input,select,textarea{display:block;width:100%;padding:11px;margin-top:4px;border:1px solid var(--line);border-radius:8px;font:inherit;background:var(--card);color:var(--ink)}
+.full{grid-column:1/-1}
+footer{background:#1b1f4b;color:#e6e8f5;padding:44px 0}
+footer a{color:#8fe0da;margin-right:18px}
+/* Soft colour glows and animation */
+body{background:radial-gradient(circle at 10% 0,#e9e6ff 0,transparent 32rem),radial-gradient(circle at 95% 25%,#dcf5ee 0,transparent 30rem),var(--bg)}
+.card{transition:transform .3s,box-shadow .3s;box-shadow:0 8px 30px #1b1f4b0d}
+.card:hover{transform:translateY(-6px);box-shadow:0 18px 40px #3f3cbb24}
+.stage{background:radial-gradient(circle at 45% 50%,#34388a,#14173a 70%);border-radius:24px;padding:24px;box-shadow:0 24px 60px #1b1f4b40}
+.ray{fill:none;stroke-width:4;stroke-dasharray:1 1;stroke-dashoffset:1;animation:draw .8s cubic-bezier(.4,0,.2,1) forwards}
+.glow{stroke-width:14;opacity:.2}
+.r2{animation-delay:.7s;animation-duration:.4s}
+.r3{animation-delay:1.05s;animation-duration:1s}
+.flow{stroke-dasharray:3 45;opacity:0;animation:flow 2.4s linear 2s infinite}
+.words{opacity:0;animation:show .8s ease 1.8s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes flow{from{stroke-dashoffset:48;opacity:.8}to{stroke-dashoffset:0;opacity:.8}}
+@keyframes show{to{opacity:1}}
+.js .reveal{opacity:0;transform:translateY(28px);transition:opacity .8s,transform .8s}
+.js .reveal.in{opacity:1;transform:none}
+.pov{display:grid;gap:40px;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));align-items:center}
+.pov p{margin-top:14px}
+.breathe{width:250px;height:250px;margin:30px auto;border-radius:50%;display:grid;place-items:center;text-align:center;padding:30px;font:600 1.2rem Sora,sans-serif;color:#1b1f4b;background:radial-gradient(circle,#fff 30%,#cfeee4 65%,#d9d6fb);animation:breathe 10s ease-in-out infinite}
+@keyframes breathe{50%{transform:scale(1.14)}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.breathe,.ray,.words,.flow{animation:none}.ray{stroke-dashoffset:0}.words{opacity:1}.js .reveal{opacity:1;transform:none}.card{transition:none}}
+/* Topic cards: each has its own colour (--c) */
+.topic{--c:#3f3cbb;position:relative;isolation:isolate;padding:26px;border:0;color:#fff;background:linear-gradient(145deg,var(--c),color-mix(in srgb,var(--c) 60%,#14173a))}
+.topic::after{content:"";position:absolute;z-index:-1;width:140px;height:140px;right:-45px;top:-45px;border-radius:50%;background:#fff;opacity:.12;transition:transform .6s}
+.topic:hover::after{transform:scale(2.2)}
+.icon{display:grid;place-items:center;width:56px;height:56px;margin-bottom:18px;border-radius:16px;background:#fff;font-size:1.8rem;transition:transform .35s}
+.topic:hover .icon{transform:rotate(-8deg) scale(1.12)}
+@media (prefers-reduced-motion:reduce){.topic::after,.icon{transition:none}}
+/* Brand logo and hero font */
+nav .brand{display:flex;align-items:center;gap:10px;font:800 1.5rem Outfit,system-ui,sans-serif}
+.brand span{background:linear-gradient(90deg,#1b1f4b,#4f46e5,#0f8f88);-webkit-background-clip:text;background-clip:text;color:transparent}
+.logo{width:48px;height:40px;flex:none}
+.shine{animation:shine 2.4s ease-in-out infinite}
+.shine:nth-child(2){animation-delay:.3s}
+.shine:nth-child(3){animation-delay:.6s}
+@keyframes shine{50%{opacity:.35}}
+.hero h1{font-family:Outfit,system-ui,sans-serif;font-weight:800;letter-spacing:-.02em;line-height:1.1}
+@media (prefers-reduced-motion:reduce){.shine{animation:none}}
+nav.wrap{position:sticky;top:0;z-index:5;max-width:none;padding-inline:max(22px,calc((100% - 1056px)/2));background:#f7f9fcd9;backdrop-filter:blur(10px)}
+section{scroll-margin-top:90px}
+.sub{margin-top:36px;font-size:1.35rem}
+figure.card{padding-bottom:14px}
+main img{cursor:zoom-in}
+.impact{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.impact p{background:#ffffffb0;border:1px solid var(--line);border-radius:14px;padding:16px;border-top:4px solid var(--indigo)}
+.impact b{display:block;font:800 1.4rem Outfit,sans-serif}
+.feature{margin-top:32px}
+.feature img{width:100%;max-height:520px;object-fit:cover;border-radius:22px;box-shadow:0 24px 60px #1b1f4b30}
+.tags span{display:inline-block;margin:0 6px 6px 0;padding:2px 11px;border-radius:20px;background:#e9e8ff;font-size:.9rem}
+dialog{margin:auto;border:0;border-radius:14px;padding:16px;max-width:min(94vw,1000px);text-align:center}
+dialog img{max-width:100%;max-height:74vh}
+dialog::backdrop{background:#0d1030e6}
+/* show the whole certificate */
+.photo img[alt^="Certificate"]{object-fit:contain}
+</style>
+</head>
+<body>
+<nav class="wrap"><strong class="brand"><svg class="logo" viewBox="0 0 48 40" aria-hidden="true">
+<path d="M1 25L17 21" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+<g stroke-width="3" stroke-linecap="round"><path class="shine" d="M28 18L46 10" stroke="#6d63ff"/><path class="shine" d="M30 22L46 21" stroke="#14b8a6"/><path class="shine" d="M32 26L46 32" stroke="#f59e0b"/></g>
+<path d="M22 5L37 34H7Z" fill="#8c8ae6" fill-opacity=".25" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/>
+</svg><span>Project Prism</span></strong><a href="#pov">My view</a><a href="#journey">Journey</a><a href="#demos">Demos</a><a href="#recognition">Recognition</a><a href="#how">How it works</a><a href="#visits">Visits</a><a href="#topics">Sessions</a><a href="#contact">Contact</a></nav>
+
+<main>
+<section class="wrap hero">
+  <div>
+    <h1>Learning that changes what you can build, and who you become</h1>
+    <p class="lead">Learn. Build. Share. I’m Shalini Ade. I bring schools and colleges hands-on tech sessions and project demos, along with conversations on soft skills, climate change, veganism and inner change.</p>
+    <a class="btn" href="#contact">Invite Project Prism to your campus</a>
+    <a class="btn alt" href="#visits">Explore past visits</a>
+  </div>
+  <!-- Prism: white light enters, refracts inside, leaves as three colours -->
+  <div class="stage">
+  <svg viewBox="0 0 460 300" role="img" aria-label="A glass prism splitting white light into Learn, Build and Share">
+    <defs>
+      <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff" stop-opacity=".35"/><stop offset=".5" stop-color="#8c8ae6" stop-opacity=".12"/><stop offset="1" stop-color="#5fd0c5" stop-opacity=".3"/></linearGradient>
+      <linearGradient id="in" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="160" y2="0"><stop stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff"/></linearGradient>
+    </defs>
+    <!-- incoming and internal light -->
+    <path class="ray" pathLength="1" d="M0 190L156 158" stroke="url(#in)" stroke-width="5"/>
+    <path class="ray r2" pathLength="1" d="M156 158L261 146" stroke="#fff" stroke-width="4" opacity=".8"/>
+    <!-- spectrum: soft glow, solid ray, moving light -->
+    <g fill="none" stroke-linecap="round">
+      <g stroke="#8b87ff"><path class="ray glow r3" pathLength="1" d="M261 146L450 72"/><path class="ray r3" pathLength="1" d="M261 146L450 72"/></g>
+      <g stroke="#2dd4bf"><path class="ray glow r3" pathLength="1" d="M261 146L450 152"/><path class="ray r3" pathLength="1" d="M261 146L450 152"/></g>
+      <g stroke="#fbbf24"><path class="ray glow r3" pathLength="1" d="M261 146L450 232"/><path class="ray r3" pathLength="1" d="M261 146L450 232"/></g>
+      <g stroke="#fff" stroke-width="2"><path class="flow" d="M0 190L156 158"/><path class="flow" d="M261 146L450 72"/><path class="flow" d="M261 146L450 152"/><path class="flow" d="M261 146L450 232"/></g>
+    </g>
+    <!-- glass prism -->
+    <g stroke="#fff" stroke-linejoin="round">
+      <path d="M200 48L304 232H96Z" fill="url(#glass)" stroke-width="2" stroke-opacity=".75"/>
+      <path d="M200 48L214 196L304 232M214 196L96 232" fill="none" stroke-opacity=".25"/>
+    </g>
+    <g class="words" font-size="18" font-weight="600" text-anchor="end"><text x="450" y="56" fill="#b9b6ff">Learn</text><text x="450" y="135" fill="#5eead4">Build</text><text x="450" y="264" fill="#fcd34d">Share</text></g>
+  </svg>
+  </div>
+</section>
+<div class="wrap impact"><p><b>2</b>campuses visited</p><p><b>Live</b>software demos</p><p><b>IIT-B and MANIT</b>learning exposure</p><p><b>Bhopal and Balaghat</b>outreach</p></div>
+<div class="wrap"><figure class="feature"><img id="featured" alt="Live project demo in the lab at Satpuda"><figcaption>Live project demo in the college lab, Balaghat</figcaption></figure></div>
+
+<!-- MY POINT OF VIEW: rewrite in your own words -->
+<section id="pov" class="wrap pov">
+  <div>
+    <h2>Change starts within</h2>
+    <p>I believe education should build more than technical skill. It should help us pause, look inward and ask how our choices affect other people, animals and the planet.</p>
+    <p>So I share what I’m learning, not to tell anyone who to be, but to open a space for honest questions.</p>
+    <p><strong>Questions to take with you:</strong> What do I truly value? Do my daily habits reflect it? What is one small thing I can change this week?</p>
+  </div>
+  <div class="breathe">Pause.<br>Breathe.<br>Look within.</div>
+</section>
+
+<section id="how" class="wrap">
+  <h2>How Project Prism works</h2>
+  <p class="lead">A prism splits white light into colours. We break complex tech into clear parts you can see and try.</p>
+  <ol class="grid steps">
+    <li><h3>Learn and experiment</h3><p>Explore topics and tools, then build working prototypes and projects.</p></li>
+    <li><h3>Demo and interact</h3><p>Show real working builds and invite questions, with fewer slides and more doing.</p></li>
+    <li><h3>Reach campuses</h3><p>Take sessions to schools and colleges in Balaghat and beyond.</p></li>
+  </ol>
+</section>
+
+<section id="journey" class="wrap">
+  <h2>Where the ideas come from</h2>
+  <p class="lead">I’m a 3rd-year B.Tech AIML student at SIRT Bhopal. What I learn outside my classroom comes back into Project Prism sessions.</p>
+  <h3 class="sub">Robotics at MANIT Bhopal</h3>
+  <p>AUTOMAX workshop by the Robotics Club, 11–12 October 2025. Hands-on hardware that I now bring to students.</p>
+  <div class="grid"><figure class="card"><div class="photo"><img src="images/manit-certificate-robot.jpg" alt="With my workshop certificate and robot car" loading="lazy"></div><figcaption>With my workshop certificate and robot car</figcaption></figure><figure class="card"><div class="photo"><img src="images/manit-workshop-group.jpg" alt="The AUTOMAX workshop group" loading="lazy"></div><figcaption>The AUTOMAX workshop group</figcaption></figure><figure class="card"><div class="photo"><img src="images/manit-certificate.jpg" alt="Certificate of participation, MANIT" loading="lazy"></div><figcaption>Certificate of participation, MANIT</figcaption></figure><figure class="card"><div class="photo"><img src="images/robot-wiring-diagram.jpg" alt="Wiring diagram for a two-motor ESP32 robot car" loading="lazy"></div><figcaption>Wiring diagram for a two-motor ESP32 robot car</figcaption></figure></div>
+  <h3 class="sub">21st E-Summit, IIT Bombay</h3>
+  <p>Builder mindsets, problem-solving and startup awareness to share with students in smaller cities.</p>
+  <div class="grid"><figure class="card"><div class="photo"><img src="images/esummit-shalini.jpg" alt="At E-Summit, December 2025" loading="lazy"></div><figcaption>At E-Summit, December 2025</figcaption></figure><figure class="card"><div class="photo"><img src="images/esummit-campus.jpg" alt="E-Summit on the IIT Bombay campus" loading="lazy"></div><figcaption>E-Summit on the IIT Bombay campus</figcaption></figure><figure class="card"><div class="photo"><img src="images/esummit-kit.jpg" alt="My E-Summit kit and Gold Pass" loading="lazy"></div><figcaption>My E-Summit kit and Gold Pass</figcaption></figure><figure class="card"><div class="photo"><img src="images/esummit-reflection.jpg" alt="A moment of reflection at the summit" loading="lazy"></div><figcaption>A moment of reflection at the summit</figcaption></figure></div>
+</section>
+
+<section id="visits" class="wrap">
+  <h2>Campus visits</h2>
+  <p class="lead">Where Project Prism has been, with photos and takeaways from each visit.</p>
+  <div class="filters" id="filters">
+    <button class="btn" data-f="All" aria-pressed="true">All</button>
+    <button class="btn" data-f="College" aria-pressed="false">Colleges</button>
+    <button class="btn" data-f="School" aria-pressed="false">Schools</button>
+  </div>
+  <div class="grid" id="gallery"></div>
+</section>
+
+<section id="demos" class="wrap">
+  <h2>Live projects and demos</h2>
+  <p class="lead">Working software you can ask to see in a session.</p>
+  <div class="grid"><article class="card body"><h3>AI Career and Internship Recommendation Platform</h3><p><b>Problem:</b> Students are unsure how their resume reads and what to aim for.</p><p><b>Solution:</b> Resume parsing, ATS score analysis and a RAG-based career guidance chatbot.</p><p class="tags"><span>Python</span><span>FastAPI</span><span>MongoDB</span><span>React / Streamlit</span></p><p class="meta">Screenshot and live link coming soon.</p><a class="btn alt request" href="#contact">Request this demo</a></article><article class="card body"><h3>LUNA-OPS and Outpost-Zero</h3><p><b>Problem:</b> Ideas need to become something people can try, quickly.</p><p><b>Solution:</b> Interactive web prototypes built for rapid problem-solving.</p><p class="tags"><span>Web app</span><span>Deployment</span></p><p class="meta">Screenshot and live link coming soon.</p><a class="btn alt request" href="#contact">Request this demo</a></article><article class="card body"><h3>Design Thinking Workshop Kit</h3><p><b>Problem:</b> Students have ideas but no clear first step.</p><p><b>Solution:</b> A step-by-step path from idea to working prototype.</p><p class="tags"><span>Design thinking</span><span>Prototyping</span></p><p class="meta">Screenshot and live link coming soon.</p><a class="btn alt request" href="#contact">Request this demo</a></article></div>
+</section>
+
+<section id="recognition" class="wrap">
+  <h2>Recognition and credentials</h2>
+  <div class="grid">
+    <article class="card body"><h3>Certificates</h3><p>AUTOMAX robotics workshop, MANIT Bhopal (participation).</p></article>
+    <article class="card body"><h3>Hackathons and coursework</h3><p class="tags"><span>Smart India Hackathon</span><span>NASA Space Apps</span><span>Solution Challenge</span><span>NPTEL / AI courses</span></p></article>
+    <article class="card body"><h3>Appreciation letters</h3><p>Satpuda Engineering College and Satpuda Valley School: to be added.</p></article>
+    <article class="card body"><h3>Registration and affiliations</h3><p>MSME Udyam and IIC / E-Cell details: to be added.</p></article>
+  </div>
+</section>
+
+<section id="topics" class="wrap">
+  <h2>What sessions cover</h2>
+  <p class="lead">Topics are adjusted to the students’ level and your schedule.</p>
+  <!-- Add or edit a topic by copying one article -->
+  <div class="grid">
+    <article class="card body topic" style="--c:#5b4fe0"><span class="icon" aria-hidden="true">🤖</span><h3>AI and modern tech</h3><p>What these tools are, where they help and where they fall short.</p></article>
+    <article class="card body topic" style="--c:#2563eb"><span class="icon" aria-hidden="true">🛠️</span><h3>Project walkthroughs</h3><p>See a working build, then trace how it went from idea to prototype.</p></article>
+    <article class="card body topic" style="--c:#0e7490"><span class="icon" aria-hidden="true">🧩</span><h3>Practical problem-solving</h3><p>Break a real problem into small steps you can test.</p></article>
+    <article class="card body topic" style="--c:#b45309"><span class="icon" aria-hidden="true">🧭</span><h3>Mentorship and career clarity</h3><p>Open conversation about what to learn next and how to start.</p></article>
+    <article class="card body topic" style="--c:#c2416c"><span class="icon" aria-hidden="true">🗣️</span><h3>Soft skills</h3><p>Communication, confidence, listening and teamwork, practised together.</p></article>
+    <article class="card body topic" style="--c:#15803d"><span class="icon" aria-hidden="true">🌍</span><h3>Climate change awareness</h3><p>What is changing, why it matters and where our own choices come in.</p></article>
+    <article class="card body topic" style="--c:#4d7c0f"><span class="icon" aria-hidden="true">🌱</span><h3>Veganism and compassion</h3><p>A respectful look at food choices, animals and the environment.</p></article>
+    <article class="card body topic" style="--c:#7e22ce"><span class="icon" aria-hidden="true">🪞</span><h3>Inner change and introspection</h3><p>Guided reflection on values, habits and the person you want to become.</p></article>
+  </div>
+</section>
+
+<section id="contact" class="wrap">
+  <h2>Host a session</h2>
+  <p class="lead">For schools, colleges, coordinators and student clubs. Submitting opens a ready-to-send WhatsApp message.</p>
+  <form id="form">
+    <label>Your name and role<input name="Name and role" required></label>
+    <label>School or college<input name="Institution" required></label>
+    <label>Student level<select name="Level"><option>College</option><option>School</option></select></label>
+    <label>City<input name="City" required></label>
+    <label>Preferred topic or format<select name="Topic"><option>AI and modern tech</option><option>Project demo</option><option>Hands-on session</option><option>Mentorship and careers</option><option>Soft skills</option><option>Climate change awareness</option><option>Veganism and compassion</option><option>Inner change and introspection</option><option>Not sure yet</option></select></label>
+    <label class="full">Message<textarea name="Message" rows="4" placeholder="Class or year, number of students, preferred dates"></textarea></label>
+    <div class="full"><button class="btn">Send request on WhatsApp</button> <button type="button" class="btn alt" id="copy">Copy formal invitation</button><p class="meta" id="status" role="status"></p></div>
+  </form>
+</section>
+</main>
+<dialog id="box"><img alt=""><p></p><form method="dialog"><button class="btn">Close</button></form></dialog>
+
+<footer>
+  <div class="wrap">
+    <h3>Project Prism</h3>
+    <p>Peer-led learning and live project demos by Shalini Ade. Visiting campuses in Balaghat and beyond.</p>
+    <p><a href="tel:+919111643973">Call +91 91116 43973</a><a href="https://wa.me/919111643973">WhatsApp</a></p>
+    <p><a href="https://www.linkedin.com/in/shaliniade/">LinkedIn</a><a href="https://www.instagram.com/shal_inio/">Instagram</a><a href="https://www.facebook.com/profile.php?id=100092501141172">Facebook</a><a href="https://adeshalini8-max.github.io/shalini-portfolio/">Portfolio</a></p>
+  </div>
+</footer>
+
+<script>
+// Photo paths (files are in the images folder)
+const PHOTO_GROUP="images/college-group.jpg";
+const PHOTO_SCHOOL="images/school-principal.jpg";
+const PHOTO_DEMO="images/college-demo.jpg";
+</script>
+<script>
+// 1. WHATSAPP NUMBER for session requests (country code, no + or spaces)
+const PHONE = "919111643973";
+
+// 2. VISITS: copy a block to add a new one.
+// photos: put image files next to this page, e.g. src:"photos/sec-1.jpg"
+const visits = [
+  { name:"Satpuda Engineering College, Balaghat", type:"College", date:"24 October 2025",
+    summary:"Hands-on session and live project demo with college students.",
+    takeaways:["Live project demo on the projector","A small wheeled robot build shown to the group"],
+    photos:[
+      {src:PHOTO_GROUP, caption:"Hands-on session & live project demo at Satpuda Engineering College, Balaghat"},
+      {src:PHOTO_DEMO, caption:"Walking through the live demo on screen"}
+    ] },
+  { name:"Satpuda Valley School, Balaghat", type:"School", date:"24 October 2025",
+    summary:"A visit to the school with our project build.",
+    takeaways:["Met the school Principal","Brought a small wheeled robot build along"],
+    photos:[{src:PHOTO_SCHOOL, caption:"With the Principal at Satpuda Valley School, Balaghat"}] }
+];
+
+// Builds the cards. The first photo shows on the card, the rest inside "Highlights".
+const figure = p => `<figure><div class="photo">Photo coming soon${p.src ? `<img src="${p.src}" alt="${p.caption}" onerror="this.remove()">` : ""}</div><figcaption>${p.caption}</figcaption></figure>`;
+function show(filter){
+  document.getElementById("gallery").innerHTML = visits
+    .filter(v => filter === "All" || v.type === filter)
+    .map(v => `<article class="card">${figure(v.photos[0])}<div class="body">
+      <h3>${v.name}</h3><p class="meta">${v.type}, date: ${v.date}</p><p>${v.summary}</p>
+      <details><summary>Highlights and photos</summary><ul>${v.takeaways.map(t => `<li>${t}</li>`).join("")}</ul>${v.photos.slice(1).map(figure).join("")}</details>
+    </div></article>`).join("") || "<p>No visits in this group yet.</p>";
+}
+show("All");
+
+document.getElementById("filters").addEventListener("click", e => {
+  const b = e.target.closest("button");
+  if (!b) return;
+  document.querySelectorAll("#filters button").forEach(x => x.setAttribute("aria-pressed", x === b));
+  show(b.dataset.f);
+});
+
+document.getElementById("form").addEventListener("submit", e => {
+  e.preventDefault();
+  const body = [...new FormData(e.target)].map(([k,v]) => `${k}: ${v}`).join("\n");
+  location.href = `https://wa.me/${PHONE}?text=${encodeURIComponent("Session request for Project Prism\n" + body)}`;
+  document.getElementById("status").textContent = "Opening WhatsApp. Press send there to deliver your request. You can also call +91 91116 43973.";
+});
+
+// Sections fade in as you scroll
+if ("IntersectionObserver" in window) {
+  document.documentElement.classList.add("js");
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+  }));
+  document.querySelectorAll("main section:not(.hero)").forEach(el => { el.classList.add("reveal"); io.observe(el); });
+}
+
+document.getElementById("featured").src = PHOTO_DEMO;
+
+// Click any photo to open it full screen
+const box = document.getElementById("box");
+document.querySelector("main").addEventListener("click", e => {
+  if (e.target.tagName !== "IMG") return;
+  box.querySelector("img").src = e.target.src;
+  box.querySelector("p").textContent = e.target.alt;
+  box.showModal();
+});
+
+document.getElementById("copy").addEventListener("click", async () => {
+  const f = document.getElementById("form");
+  if (!f.reportValidity()) return;
+  const d = Object.fromEntries(new FormData(f));
+  const text = `Subject: Invitation to Project Prism\n\nDear Shalini Ade,\n\nOn behalf of ${d.Institution}, ${d.City}, we invite Project Prism to conduct a session for our ${d.Level.toLowerCase()} students.\nPreferred topic: ${d.Topic}\n${d.Message}\n\nRegards,\n${d["Name and role"]}`;
+  const out = document.getElementById("status");
+  try { await navigator.clipboard.writeText(text); out.textContent = "Invitation copied."; }
+  catch { out.textContent = text; }
+});
+</script>
+<button id="langBtn" type="button">हिन्दी</button>
+<button id="chatBtn" type="button" aria-expanded="false">💬 Ask</button>
+<div id="chat" hidden><div id="log" aria-live="polite"></div><div id="chips"></div><form id="ask"><input id="q" placeholder="Type your question / सवाल लिखें" aria-label="Your question" autocomplete="off" required><button class="btn">Send</button></form></div>
+<style>
+#langBtn,#chatBtn{position:fixed;z-index:20;bottom:18px;padding:11px 18px;border:0;border-radius:30px;background:#3f3cbb;color:#fff;font:600 1rem system-ui;cursor:pointer;box-shadow:0 6px 20px #0004}
+#langBtn{left:18px}#chatBtn{right:18px}
+#chat{position:fixed;z-index:20;right:18px;bottom:74px;width:min(340px,calc(100vw - 36px));background:#fff;border:1px solid #dde2ee;border-radius:16px;padding:12px;box-shadow:0 18px 50px #0004}
+#log{height:min(300px,45vh);overflow-y:auto}
+#log p{margin-bottom:8px;padding:8px 12px;border-radius:12px;background:#eef0fb;color:#1b1f4b}
+#chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}#chips button{padding:5px 11px;border:1px solid #3f3cbb;border-radius:20px;background:#fff;color:#3f3cbb;font:600 .85rem system-ui;cursor:pointer}#chips button:hover{background:#eef0fb}#log p a{color:#3f3cbb;font-weight:600}
+#log p.me{background:#3f3cbb;color:#fff;margin-left:40px}
+#ask{display:flex;gap:6px;margin:0}#ask input{margin:0}#ask .btn{margin:0}
+</style>
+<script>
+// HINDI / ENGLISH: add "English text": "Hindi text" pairs to HI
+const HI = {"Journey": "सफ़र", "Demos": "डेमो", "Recognition": "पहचान", "My view": "मेरी सोच", "How it works": "कैसे काम करता है", "Visits": "विज़िट", "Sessions": "सेशन", "Contact": "संपर्क", "Learning that changes what you can build, and who you become": "ऐसी सीख जो आपका काम भी बदले और आपको भी", "I’m Shalini Ade. I bring schools and colleges hands-on tech sessions and project demos, along with conversations on soft skills, climate change, veganism and inner change.": "मैं शालिनी आडे हूँ। मैं स्कूल और कॉलेज में प्रैक्टिकल टेक सेशन और प्रोजेक्ट डेमो लाती हूँ, साथ ही सॉफ्ट स्किल्स, जलवायु परिवर्तन, वीगनिज़्म और आंतरिक बदलाव पर बातचीत भी।", "Invite Project Prism to your campus": "Project Prism को अपने कैंपस बुलाएँ", "Explore past visits": "पिछली विज़िट देखें", "campuses visited": "कैंपस विज़िट", "software demos": "सॉफ्टवेयर डेमो", "learning exposure": "से सीखने का अनुभव", "outreach": "में पहुँच", "Change starts within": "बदलाव भीतर से शुरू होता है", "I believe education should build more than technical skill. It should help us pause, look inward and ask how our choices affect other people, animals and the planet.": "मेरा मानना है कि शिक्षा सिर्फ़ तकनीकी हुनर तक सीमित न रहे। वह हमें रुककर भीतर झाँकना और सोचना सिखाए कि हमारे फ़ैसले लोगों, जानवरों और धरती पर क्या असर डालते हैं।", "So I share what I’m learning, not to tell anyone who to be, but to open a space for honest questions.": "इसलिए मैं जो सीख रही हूँ वह बाँटती हूँ, किसी को यह बताने के लिए नहीं कि क्या बनें, बल्कि सच्चे सवालों के लिए जगह बनाने को।", "Where the ideas come from": "ये विचार कहाँ से आते हैं", "Campus visits": "कैंपस विज़िट", "Where Project Prism has been, with photos and takeaways from each visit.": "Project Prism कहाँ-कहाँ पहुँचा, हर विज़िट की फ़ोटो और ख़ास बातों के साथ।", "All": "सभी", "Colleges": "कॉलेज", "Schools": "स्कूल", "Highlights and photos": "ख़ास बातें और फ़ोटो", "Hands-on session and live project demo with college students.": "कॉलेज के छात्रों के साथ प्रैक्टिकल सेशन और लाइव प्रोजेक्ट डेमो।", "A visit to the school with our project build.": "अपने प्रोजेक्ट मॉडल के साथ स्कूल की विज़िट।", "Live projects and demos": "लाइव प्रोजेक्ट और डेमो", "Request this demo": "इस डेमो का अनुरोध करें", "Recognition and credentials": "पहचान और प्रमाण", "How Project Prism works": "Project Prism कैसे काम करता है", "Learn and experiment": "सीखें और प्रयोग करें", "Demo and interact": "डेमो और बातचीत", "Reach campuses": "कैंपस तक पहुँचें", "What sessions cover": "सेशन में क्या होता है", "AI and modern tech": "AI और आधुनिक तकनीक", "Project walkthroughs": "प्रोजेक्ट की पूरी जानकारी", "Practical problem-solving": "व्यावहारिक समस्या-समाधान", "Mentorship and career clarity": "मार्गदर्शन और करियर", "Soft skills": "सॉफ्ट स्किल्स", "Climate change awareness": "जलवायु परिवर्तन जागरूकता", "Veganism and compassion": "वीगनिज़्म और करुणा", "Inner change and introspection": "आंतरिक बदलाव और आत्मचिंतन", "Host a session": "सेशन आयोजित करें", "Your name and role": "आपका नाम और पद", "School or college": "स्कूल या कॉलेज", "Student level": "छात्र स्तर", "City": "शहर", "Preferred topic or format": "पसंदीदा विषय", "Message": "संदेश", "Send request on WhatsApp": "WhatsApp पर अनुरोध भेजें", "Copy formal invitation": "औपचारिक निमंत्रण कॉपी करें", "Close": "बंद करें"};
+let lang = "en";
+document.querySelectorAll("option").forEach(o => o.value = o.value); // keep form values in English
+function translate(){
+  const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  let n;
+  while ((n = w.nextNode())) {
+    if (n.parentElement.closest("script,style,#chat,#langBtn")) continue;
+    n.en ??= n.nodeValue;
+    const t = n.en.trim();
+    n.nodeValue = lang === "hi" && HI[t] ? n.en.replace(t, HI[t]) : n.en;
+  }
+  document.documentElement.lang = lang;
+}
+document.getElementById("langBtn").onclick = e => {
+  lang = lang === "en" ? "hi" : "en";
+  e.target.textContent = lang === "en" ? "हिन्दी" : "English";
+  translate();
+};
+document.getElementById("filters").addEventListener("click", translate);
+
+// CHATBOT: each entry is [keywords, English answer, Hindi answer]
+// Keywords match by prefix, tolerate 1 typo (5+ letters), and the entry with the most hits wins.
+const FAQ = [
+  [["topic","session","cover","teach","learn","विषय","सिखा","सेशन"], "Sessions cover AI and tech, live project demos, problem-solving, mentorship, soft skills, climate change, veganism and introspection.", "सेशन में AI और तकनीक, लाइव डेमो, समस्या-समाधान, मार्गदर्शन, सॉफ्ट स्किल्स, जलवायु परिवर्तन, वीगनिज़्म और आत्मचिंतन शामिल हैं।"],
+  [["invite","book","host","request","बुला","बुक"], "Fill in the Host a session form at the bottom of the page, or WhatsApp +91 91116 43973.", "पेज के नीचे दिया फ़ॉर्म भरें, या +91 91116 43973 पर WhatsApp करें।"],
+  [["fee","cost","price","charge","duration","hours","how long","फीस","फ़ीस","समय","खर्च"], "Fees and duration aren’t listed yet. Please ask on WhatsApp: +91 91116 43973.", "फ़ीस और अवधि अभी तय करके नहीं लिखी गई है। कृपया WhatsApp पर पूछें: +91 91116 43973।"],
+  [["visit","college","school","campus","where","went","विज़िट","कहाँ","स्कूल","कॉलेज"], "We visited Satpuda Engineering College and Satpuda Valley School, Balaghat, on 24 October 2025.", "हम 24 अक्टूबर 2025 को सतपुड़ा इंजीनियरिंग कॉलेज और सतपुड़ा वैली स्कूल, बालाघाट गए थे।"],
+  [["shalini","founder","lead","team","run","कौन","शालिनी","संस्थापक"], "Shalini Ade, a B.Tech AIML student, leads Project Prism.", "Project Prism को B.Tech AIML की छात्रा शालिनी आडे चलाती हैं।"],
+  [["contact","phone","number","whatsapp","call","संपर्क","नंबर","फ़ोन","फोन"], "Call or WhatsApp +91 91116 43973.", "+91 91116 43973 पर कॉल या WhatsApp करें।"],
+  [["audience","student","class","grade","age","who for","छात्र","विद्यार्थी","कक्षा","क्लास"], "Sessions are for school and college students. The exact format is planned with the host for each visit. WhatsApp +91 91116 43973 to discuss.", "सेशन स्कूल और कॉलेज के विद्यार्थियों के लिए हैं। हर विज़िट का फ़ॉर्मेट होस्ट के साथ तय होता है। बात करने के लिए +91 91116 43973 पर WhatsApp करें।"],
+  [["online","offline","person","virtual","remote","ऑनलाइन","ऑफलाइन","ऑफ़लाइन"], "So far our sessions have been in person at schools and colleges. For online or other formats, please ask on WhatsApp: +91 91116 43973.", "अब तक हमारे सेशन स्कूल और कॉलेज में सामने बैठकर हुए हैं। ऑनलाइन या किसी और तरीके के लिए +91 91116 43973 पर WhatsApp करें।"],
+  [["size","many","how many","group","number of","कितने","बच्चे"], "Group size is flexible and decided with the host. WhatsApp +91 91116 43973 with your numbers.", "समूह का आकार होस्ट के साथ तय होता है। अपनी संख्या बताने के लिए +91 91116 43973 पर WhatsApp करें।"]
+];
+const CHIPS = [
+  ["Sessions","सेशन","what topics do sessions cover"],
+  ["Invite us","बुलाएँ","how can I invite you"],
+  ["Fees","फ़ीस","what is the fee"],
+  ["Contact","संपर्क","contact number"]
+];
+const log = document.getElementById("log");
+const chips = document.getElementById("chips");
+function say(text, who, link){
+  const p = document.createElement("p");
+  p.className = who || "";
+  p.textContent = text;
+  if (link) {
+    p.append(" ");
+    const a = document.createElement("a");
+    a.href = link.href; a.target = "_blank"; a.rel = "noopener";
+    a.textContent = link.label;
+    p.append(a);
+  }
+  log.append(p);
+  log.scrollTop = log.scrollHeight;
+}
+function near(a, b){ // true if edit distance <= 1
+  if (a === b) return true;
+  if (Math.abs(a.length - b.length) > 1) return false;
+  let i = 0, j = 0, edits = 0;
+  while (i < a.length && j < b.length) {
+    if (a[i] === b[j]) { i++; j++; continue; }
+    if (++edits > 1) return false;
+    if (a.length > b.length) i++; else if (a.length < b.length) j++; else { i++; j++; }
+  }
+  return edits + (a.length - i) + (b.length - j) <= 1;
+}
+function hits(entry, words){
+  return entry[0].filter(k => words.some(w =>
+    w.startsWith(k) || (k.length >= 5 && w.length >= 5 && /^[a-z]+$/.test(k) && near(w.slice(0, k.length), k)) || (k.includes(" ") && words.join(" ").includes(k))
+  )).length;
+}
+function reply(q){
+  const hindi = lang === "hi" || /[ऀ-ॿ]/.test(q);
+  const words = q.toLowerCase().split(/[\s?.,!।]+/).filter(Boolean);
+  let best = null, top = 0;
+  for (const f of FAQ) { const n = hits(f, words); if (n > top) { top = n; best = f; } }
+  if (best) return { text: best[hindi ? 2 : 1] };
+  const msg = "Question from the Project Prism website: " + q;
+  return {
+    text: hindi ? "इसका जवाब मेरे पास नहीं है।" : "I don’t have an answer for that.",
+    link: { href: "https://wa.me/919111643973?text=" + encodeURIComponent(msg), label: hindi ? "अपना सवाल WhatsApp पर भेजें →" : "Send this question on WhatsApp →" }
+  };
+}
+function ask(q){
+  say(q, "me");
+  const r = reply(q);
+  say(r.text, "", r.link);
+}
+function renderChips(){
+  chips.textContent = "";
+  for (const c of CHIPS) {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.textContent = lang === "hi" ? c[1] : c[0];
+    b.onclick = () => ask(c[2]);
+    chips.append(b);
+  }
+}
+renderChips();
+document.getElementById("langBtn").addEventListener("click", renderChips);
+document.getElementById("chatBtn").onclick = e => {
+  const c = document.getElementById("chat");
+  c.hidden = !c.hidden;
+  e.target.setAttribute("aria-expanded", !c.hidden);
+  if (!log.children.length) say("Hi! Ask about sessions, visits or inviting us. हिन्दी में भी पूछ सकते हैं।");
+};
+document.getElementById("ask").onsubmit = e => {
+  e.preventDefault();
+  const i = document.getElementById("q");
+  const q = i.value.trim();
+  if (q) ask(q);
+  i.value = "";
+};
+</script>
+</body>
+</html>
