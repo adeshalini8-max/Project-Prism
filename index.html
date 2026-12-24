@@ -121,7 +121,7 @@ dialog::backdrop{background:#0d1030e6}
 <path d="M1 25L17 21" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
 <g stroke-width="3" stroke-linecap="round"><path class="shine" d="M28 18L46 10" stroke="#6d63ff"/><path class="shine" d="M30 22L46 21" stroke="#14b8a6"/><path class="shine" d="M32 26L46 32" stroke="#f59e0b"/></g>
 <path d="M22 5L37 34H7Z" fill="#8c8ae6" fill-opacity=".25" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/>
-</svg><span>Project Prism</span></strong><a href="#pov">My view</a><a href="#journey">Journey</a><a href="#demos">Demos</a><a href="#recognition">Recognition</a><a href="#how">How it works</a><a href="#visits">Visits</a><a href="#topics">Sessions</a><a href="#contact">Contact</a></nav>
+</svg><span>Project Prism</span></strong><a href="#pov">My view</a><a href="#journey">Journey</a><a href="#demos">Demos</a><a href="#recognition">Recognition</a><a href="#students">For students</a><a href="#how">How it works</a><a href="#visits">Visits</a><a href="#topics">Sessions</a><a href="#contact">Contact</a></nav>
 
 <main>
 <section class="wrap hero">
@@ -235,6 +235,41 @@ dialog::backdrop{background:#0d1030e6}
   </div>
 </section>
 
+<section id="students" class="wrap">
+  <h2>For students</h2>
+  <p class="lead">No sign-up needed. Try a quick quiz, find a starting path and ask me anything.</p>
+  <div class="grid">
+    <article class="card body"><h3>Quick quiz</h3><div id="quiz"></div></article>
+    <article class="card body"><h3>Find your starting path</h3>
+      <label>I’m in<select id="lvl"><option>School</option><option selected>College</option></select></label>
+      <label>I’m curious about<select id="int"><option value="web">Websites</option><option value="ai">AI and data</option><option value="iot">Robots and electronics</option><option value="design">Design</option></select></label>
+      <button class="btn" id="go" type="button">Show my path</button>
+      <div id="path" role="status"></div></article>
+    <article class="card body"><h3>Free places to learn</h3><ul class="links">
+      <li><a href="https://nptel.ac.in" target="_blank" rel="noopener">NPTEL: free college courses</a></li>
+      <li><a href="https://developer.mozilla.org/en-US/docs/Learn" target="_blank" rel="noopener">MDN: learn web development</a></li>
+      <li><a href="https://www.freecodecamp.org" target="_blank" rel="noopener">freeCodeCamp: coding practice</a></li>
+      <li><a href="https://www.kaggle.com/learn" target="_blank" rel="noopener">Kaggle Learn: data and AI</a></li>
+      <li><a href="https://cs50.harvard.edu/x/" target="_blank" rel="noopener">CS50: computer science basics</a></li></ul></article>
+    <article class="card body"><h3>Magazines and research</h3>
+      <p class="meta">To stay aware of climate, food, AI and technology. Links open in a new tab.</p>
+      <p><b>Magazines</b></p><ul class="links">
+      <li><a href="https://www.downtoearth.org.in" target="_blank" rel="noopener">Down To Earth: environment in India</a></li>
+      <li><a href="https://www.scientificamerican.com" target="_blank" rel="noopener">Scientific American</a></li>
+      <li><a href="https://spectrum.ieee.org" target="_blank" rel="noopener">IEEE Spectrum: engineering and AI</a></li>
+      <li><a href="https://www.technologyreview.com" target="_blank" rel="noopener">MIT Technology Review</a></li></ul>
+      <p><b>Research papers and reports</b></p><ul class="links">
+      <li><a href="https://www.ipcc.ch/report/ar6/syr/" target="_blank" rel="noopener">IPCC Sixth Assessment Synthesis Report (climate)</a></li>
+      <li><a href="https://doi.org/10.1126/science.aaq0216" target="_blank" rel="noopener">Poore and Nemecek, 2018: food and the environment</a></li>
+      <li><a href="https://arxiv.org/abs/1706.03762" target="_blank" rel="noopener">“Attention Is All You Need” (how modern AI models work)</a></li></ul>
+      <p class="meta">Papers are hard at first. Read the abstract and conclusion before the rest.</p></article>
+    <article class="card body"><h3>Ask Shalini</h3><p class="meta">About tech, projects, careers or anything on your mind.</p>
+      <textarea id="sq" rows="3" placeholder="Type your question" aria-label="Your question"></textarea>
+      <button class="btn" id="sendq" type="button">Send on WhatsApp</button></article>
+    <article class="card body"><h3>Thought for this week</h3><p>What is one small thing I can change this week, and why does it matter to me?</p></article>
+  </div>
+</section>
+
 <section id="contact" class="wrap">
   <h2>Host a session</h2>
   <p class="lead">For schools, colleges, coordinators and student clubs. Submitting opens a ready-to-send WhatsApp message.</p>
@@ -343,8 +378,21 @@ document.getElementById("copy").addEventListener("click", async () => {
 });
 </script>
 <button id="langBtn" type="button">हिन्दी</button>
-<button id="chatBtn" type="button" aria-expanded="false">💬 Ask</button>
-<div id="chat" hidden><div id="log" aria-live="polite"></div><form id="ask"><input id="q" placeholder="Type your question / सवाल लिखें" aria-label="Your question" autocomplete="off" required><button class="btn">Send</button></form></div>
+<button id="chatBtn" type="button" aria-expanded="false" aria-label="Open chat with Prism Bot">
+<svg viewBox="0 0 76 88" aria-hidden="true">
+ <line x1="38" y1="14" x2="38" y2="4" stroke="#1b1f4b" stroke-width="3"/>
+ <circle class="bulb" cx="38" cy="4" r="4.5" fill="#f59e0b"/>
+ <rect x="10" y="14" width="56" height="42" rx="15" fill="#3f3cbb"/>
+ <rect x="17" y="22" width="42" height="26" rx="10" fill="#fff"/>
+ <g class="eyes" fill="#1b1f4b"><circle cx="30" cy="35" r="4.5"/><circle cx="46" cy="35" r="4.5"/></g>
+ <path d="M32 43q6 5 12 0" stroke="#0f8f88" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+ <rect x="20" y="58" width="36" height="24" rx="9" fill="#0f8f88"/>
+ <circle cx="38" cy="70" r="4" fill="#f59e0b"/>
+ <g class="arm"><rect x="54" y="60" width="16" height="7" rx="3.5" fill="#3f3cbb"/><circle cx="70" cy="63" r="4.5" fill="#f59e0b"/></g>
+ <rect x="6" y="60" width="14" height="7" rx="3.5" fill="#3f3cbb"/>
+</svg></button>
+<div id="tip">Hi! Ask me anything</div>
+<div id="chat" hidden><div class="chead"><b>Prism Bot</b><button id="x" type="button" aria-label="Close chat">✕</button></div><div id="log" aria-live="polite"></div><form id="ask"><input id="q" placeholder="Type your question / सवाल लिखें" aria-label="Your question" autocomplete="off" required><button class="btn">Send</button></form></div>
 <style>
 #langBtn,#chatBtn{position:fixed;z-index:20;bottom:18px;padding:11px 18px;border:0;border-radius:30px;background:#3f3cbb;color:#fff;font:600 1rem system-ui;cursor:pointer;box-shadow:0 6px 20px #0004}
 #langBtn{left:18px}#chatBtn{right:18px}
@@ -404,7 +452,7 @@ function reply(q){
 document.getElementById("chatBtn").onclick = e => {
   const c = document.getElementById("chat");
   c.hidden = !c.hidden;
-  e.target.setAttribute("aria-expanded", !c.hidden);
+  e.currentTarget.setAttribute("aria-expanded", !c.hidden);
   if (!log.children.length) say("Hi! Ask about sessions, visits or inviting us. हिन्दी में भी पूछ सकते हैं।");
 };
 document.getElementById("ask").onsubmit = e => {
@@ -414,6 +462,82 @@ document.getElementById("ask").onsubmit = e => {
   say(reply(i.value));
   i.value = "";
 };
+</script>
+<style>.links{padding-left:20px}.links li{margin-bottom:6px}#quiz button{display:block;width:100%;text-align:left;margin:0 0 8px;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);font:inherit;cursor:pointer}#quiz button.ok{background:#d9f5e5;border-color:#15803d}#quiz button.no{background:#fde4e4;border-color:#b91c1c}#path{margin-top:14px}#students label,#students textarea{margin-bottom:12px;display:block}</style>
+<script>
+// STUDENT QUIZ: edit questions here. a = number of the correct option (starting at 0)
+const QUIZ = [
+  {q:"Time complexity of binary search?", o:["O(n)","O(log n)","O(n²)","O(1)"], a:1},
+  {q:"Which data structure follows LIFO?", o:["Queue","Stack","Tree","Graph"], a:1},
+  {q:"What does SQL stand for?", o:["Structured Query Language","Simple Question Language","System Quality Logic","Standard Queue List"], a:0},
+  {q:"Which protocol is used for secure web browsing?", o:["HTTP","FTP","HTTPS","SMTP"], a:2},
+  {q:"Which of these is a renewable energy source?", o:["Coal","Solar power","Diesel","Natural gas"], a:1}
+];
+let qi = 0, score = 0;
+function showQ(){
+  const box = document.getElementById("quiz");
+  if (qi >= QUIZ.length) {
+    box.innerHTML = `<p><b>You scored ${score} out of ${QUIZ.length}.</b></p><button type="button" id="again">Try again</button>`;
+    document.getElementById("again").onclick = () => { qi = 0; score = 0; showQ(); };
+    return;
+  }
+  const q = QUIZ[qi];
+  box.innerHTML = `<p class="meta">Question ${qi + 1} of ${QUIZ.length}</p><p><b>${q.q}</b></p>` + q.o.map((t,i) => `<button type="button" data-i="${i}">${t}</button>`).join("");
+  box.querySelectorAll("button").forEach(b => b.onclick = () => {
+    const i = +b.dataset.i;
+    if (i === q.a) score++;
+    box.querySelectorAll("button").forEach((x,j) => { x.disabled = true; x.className = j === q.a ? "ok" : (j === i ? "no" : ""); });
+    setTimeout(() => { qi++; showQ(); }, 1100);
+  });
+}
+showQ();
+
+// STARTING PATHS: edit or add paths here
+const PATHS = {
+  web:{role:"Web developer intern", learn:"HTML, CSS and JavaScript", build:"your own portfolio website"},
+  ai:{role:"AI or data intern", learn:"Python, then pandas and basic machine learning", build:"a small model on a public dataset"},
+  iot:{role:"Embedded or IoT intern", learn:"Arduino or ESP32, sensors and motor drivers", build:"a line-following robot car"},
+  design:{role:"UI/UX design intern", learn:"Figma and design thinking", build:"a redesign of an app screen you use daily"}
+};
+document.getElementById("go").onclick = () => {
+  const p = PATHS[document.getElementById("int").value];
+  const school = document.getElementById("lvl").value === "School";
+  document.getElementById("path").textContent = (school ? "A good first step: learn " : `A future role to aim for: ${p.role}. Start by learning `) + p.learn + ". First project idea: " + p.build + ". These are starting ideas, not a guarantee of a job.";
+};
+
+document.getElementById("sendq").onclick = () => {
+  const t = document.getElementById("sq").value.trim();
+  if (t) location.href = `https://wa.me/${PHONE}?text=${encodeURIComponent("Student question for Project Prism:\n" + t)}`;
+};
+Object.assign(HI, {"For students":"विद्यार्थियों के लिए","Quick quiz":"क्विक क्विज़","Find your starting path":"अपना शुरुआती रास्ता खोजें","Free places to learn":"मुफ़्त सीखने की जगहें","Ask Shalini":"शालिनी से पूछें","Thought for this week":"इस हफ़्ते का विचार","Show my path":"मेरा रास्ता दिखाएँ","Send on WhatsApp":"WhatsApp पर भेजें"});
+</script>
+<style>
+#chatBtn{padding:0;background:none;box-shadow:none;width:76px;height:88px;bottom:14px;animation:bob 3s ease-in-out infinite;filter:drop-shadow(0 8px 10px #0003)}
+#chatBtn:hover{transform:scale(1.1)}
+#chatBtn .bulb{animation:glow 1.6s ease-in-out infinite}
+#chatBtn .eyes{transform-box:fill-box;transform-origin:center;animation:blink 4s infinite}
+#chatBtn .arm{transform-box:fill-box;transform-origin:left center;animation:wave 2.4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-8px)}}
+@keyframes glow{50%{opacity:.3}}
+@keyframes blink{0%,92%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}
+@keyframes wave{0%,60%,100%{transform:rotate(0)}70%{transform:rotate(-28deg)}80%{transform:rotate(8deg)}90%{transform:rotate(-24deg)}}
+#tip{position:fixed;z-index:20;right:100px;bottom:50px;background:#fff;color:#1b1f4b;padding:8px 14px;border-radius:14px;box-shadow:0 6px 20px #0003;font:600 .95rem system-ui;opacity:0;transform:translateX(10px);transition:.4s;pointer-events:none}
+#tip.on{opacity:1;transform:none}
+#chat{bottom:112px}
+.chead{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;color:#1b1f4b}
+#x{width:34px;height:34px;border:0;border-radius:50%;background:#eef0fb;color:#1b1f4b;font-size:1.1rem;cursor:pointer}
+#x:hover{background:#dfe2f7}
+@media (prefers-reduced-motion:reduce){#chatBtn,#chatBtn *{animation:none}}
+</style>
+<script>
+const chat = document.getElementById("chat"), btn = document.getElementById("chatBtn"), tip = document.getElementById("tip");
+function closeChat(){ chat.hidden = true; btn.setAttribute("aria-expanded", "false"); btn.focus(); }
+document.getElementById("x").onclick = closeChat;
+document.addEventListener("keydown", e => { if (e.key === "Escape" && !chat.hidden) closeChat(); });
+btn.addEventListener("click", () => tip.classList.remove("on"));
+setTimeout(() => { if (chat.hidden) tip.classList.add("on"); }, 3000);
+setTimeout(() => tip.classList.remove("on"), 9000);
+Object.assign(HI, {"Magazines and research":"पत्रिकाएँ और शोध","Hi! Ask me anything":"नमस्ते! कुछ भी पूछिए"});
 </script>
 </body>
 </html>
