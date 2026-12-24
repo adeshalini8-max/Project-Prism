@@ -117,26 +117,25 @@ dialog::backdrop{background:#0d1030e6}
 </style>
 </head>
 <body>
-<div id="intro" aria-hidden="true">
-  <div class="door" id="dl"></div><div class="door" id="dr"></div>
-  <div id="stage"><svg viewBox="0 0 800 450" preserveAspectRatio="xMidYMid slice">
-    <g fill="#fff" opacity=".7"><circle cx="90" cy="60" r="1.6"/><circle cx="210" cy="120" r="1.2"/><circle cx="330" cy="45" r="1.8"/><circle cx="520" cy="70" r="1.3"/><circle cx="640" cy="40" r="1.7"/><circle cx="730" cy="110" r="1.2"/><circle cx="60" cy="200" r="1.3"/><circle cx="150" cy="370" r="1.5"/><circle cx="700" cy="400" r="1.4"/><circle cx="600" cy="330" r="1.1"/><circle cx="260" cy="410" r="1.2"/><circle cx="450" cy="30" r="1.1"/></g>
-    <path class="trail" pathLength="1" d="M-100 280L900 130" stroke="#fff" stroke-opacity=".5" stroke-width="3" fill="none" stroke-linecap="round"/>
-    <g class="plane" fill="#fff"><path d="M-40 0Q-40-7-25-8L30-8Q48-6 52 0Q48 6 30 8L-25 8Q-40 7-40 0Z"/><path d="M-5 0L-28-30L-15-30L15 0Z"/><path d="M-5 0L-28 30L-15 30L15 0Z"/><path d="M-38 0L-50-14L-44-14L-30 0Z"/><path d="M-38 0L-50 14L-44 14L-30 0Z"/></g>
-    <path class="pz" d="M400 110L490 300H310Z" fill="#8c8ae6" fill-opacity=".2" stroke="#fff" stroke-width="3" stroke-linejoin="round"/>
-    <g fill="none" stroke-linecap="round"><path class="i-o i-in" pathLength="1" d="M120 270L346 234" stroke="#fff" stroke-width="6"/><path class="i-o" pathLength="1" d="M456 228L800 120" stroke="#6d63ff" stroke-opacity=".28" stroke-width="20" style="animation-delay:3.1s"/><path class="i-o" pathLength="1" d="M456 228L800 120" stroke="#6d63ff" stroke-width="7" style="animation-delay:3.1s"/><path class="i-o" pathLength="1" d="M456 228L800 205" stroke="#22d3ee" stroke-opacity=".28" stroke-width="20" style="animation-delay:3.22s"/><path class="i-o" pathLength="1" d="M456 228L800 205" stroke="#22d3ee" stroke-width="7" style="animation-delay:3.22s"/><path class="i-o" pathLength="1" d="M456 228L800 290" stroke="#34d399" stroke-opacity=".28" stroke-width="20" style="animation-delay:3.34s"/><path class="i-o" pathLength="1" d="M456 228L800 290" stroke="#34d399" stroke-width="7" style="animation-delay:3.34s"/><path class="i-o" pathLength="1" d="M456 228L800 375" stroke="#fbbf24" stroke-opacity=".28" stroke-width="20" style="animation-delay:3.46s"/><path class="i-o" pathLength="1" d="M456 228L800 375" stroke="#fbbf24" stroke-width="7" style="animation-delay:3.46s"/></g>
-    <g text-anchor="middle" class="tt"><text x="400" y="388" font-size="46" font-weight="800" fill="#fff" font-family="Outfit,sans-serif">Project Prism</text><text x="400" y="422" font-size="20" fill="#8fe0da" font-family="Sora,sans-serif" letter-spacing="3">LEARN. BUILD. SHARE.</text></g>
-  </svg></div>
-  <button id="skip" type="button">Skip</button>
-</div>
-<div id="gate" role="dialog" aria-label="Choose how you want to enter">
-  <h2>Welcome to Project Prism</h2><p>Who are you?</p>
-  <div class="who">
-    <button type="button" data-go="student"><span>🎓</span><b>I’m a student</b><small>Quizzes, reading and resources for your class</small></button>
-    <button type="button" data-go="school"><span>🏫</span><b>School administration</b><small>Invite a session to your school</small></button>
-    <button type="button" data-go="college"><span>🏛️</span><b>College administration</b><small>Invite a session to your college</small></button>
+<div id="land" aria-label="Welcome to Project Prism">
+  <div class="stage">
+    <div id="mini"><svg viewBox="0 0 48 40" aria-hidden="true"><path d="M22 5L37 34H7Z" fill="none" stroke="#fff" stroke-width="2.5" stroke-linejoin="round"/><path d="M1 25L17 21M28 18L46 10M30 22L46 21M32 26L46 32" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg><b>Project Prism</b></div>
+    <svg id="pr" viewBox="0 0 400 340" aria-hidden="true" fill="rgba(255,255,255,.07)" stroke="#fff" stroke-width="2.5" stroke-linejoin="round">
+      <polygon class="sh" points="200,40 130,170 270,170"/><polygon class="sh" points="130,170 60,300 200,300"/><polygon class="sh" points="270,170 200,300 340,300"/><polygon class="sh" points="130,170 270,170 200,300"/>
+    </svg>
+    <div id="wel"><p>WELCOME TO</p><h1>Project Prism</h1></div>
+    <p id="cue">Scroll down ↓</p>
   </div>
 </div>
+<section id="who" class="whosec" aria-label="Who are you">
+  <div class="lock"><svg viewBox="0 0 48 40" aria-hidden="true"><path d="M22 5L37 34H7Z" fill="none" stroke="#fff" stroke-width="2.5" stroke-linejoin="round"/><path d="M1 25L17 21M28 18L46 10M30 22L46 21M32 26L46 32" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg><b>Project Prism</b><span>powered by Shalini Ade</span></div>
+  <h2>Who are you?</h2>
+  <div class="who">
+    <button type="button" data-go="student"><i>01</i><b>I’m a student</b><small>Quizzes, reading and resources for your class.</small><em>Enter →</em></button>
+    <button type="button" data-go="school"><i>02</i><b>School administration</b><small>Invite a session to your school.</small><em>Enter →</em></button>
+    <button type="button" data-go="college"><i>03</i><b>College administration</b><small>Invite a session to your college.</small><em>Enter →</em></button>
+  </div>
+</section>
 <div id="portal" hidden>
   <div class="phead"><button type="button" id="back" class="btn alt">← Back</button><button type="button" id="tosite" class="btn alt">Main website</button></div>
   <div class="pbody">
@@ -155,7 +154,7 @@ dialog::backdrop{background:#0d1030e6}
   </div>
 </div>
 
-<nav class="wrap"><strong class="brand"><svg class="logo" viewBox="0 0 48 40" aria-hidden="true">
+<nav class="wrap" id="site"><strong class="brand"><svg class="logo" viewBox="0 0 48 40" aria-hidden="true">
 <path d="M1 25L17 21" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
 <g stroke-width="3" stroke-linecap="round"><path class="shine" d="M28 18L46 10" stroke="#6d63ff"/><path class="shine" d="M30 22L46 21" stroke="#14b8a6"/><path class="shine" d="M32 26L46 32" stroke="#f59e0b"/></g>
 <path d="M22 5L37 34H7Z" fill="#8c8ae6" fill-opacity=".25" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/>
@@ -502,36 +501,37 @@ setTimeout(() => tip.classList.remove("on"), 9000);
 Object.assign(HI, {"Magazines and research":"पत्रिकाएँ और शोध","Hi! Ask me anything":"नमस्ते! कुछ भी पूछिए"});
 </script>
 <style>
-#intro{position:fixed;inset:0;z-index:100;overflow:hidden}
-.door{position:absolute;top:0;bottom:0;width:50.3%;z-index:1;background:linear-gradient(#1b1f4b,#0b0d27)}
-#dl{left:0;animation:dl 1.1s cubic-bezier(.7,0,.3,1) 4.4s forwards}
-#dr{right:0;animation:dr 1.1s cubic-bezier(.7,0,.3,1) 4.4s forwards}
-@keyframes dl{to{transform:translateX(-101%)}}@keyframes dr{to{transform:translateX(101%)}}
-#stage{position:absolute;inset:0;z-index:2;animation:sout .5s ease 4s forwards}
-#stage svg{width:100%;height:100%}
-@keyframes sout{to{opacity:0}}
-.plane{animation:fly 2.2s cubic-bezier(.4,0,.6,1) .2s both}
-@keyframes fly{from{transform:translate(-100px,280px) rotate(-8.5deg) scale(1.4)}to{transform:translate(900px,130px) rotate(-8.5deg) scale(1.4)}}
-.trail{stroke-dasharray:1 1;animation:dash 2.2s cubic-bezier(.4,0,.6,1) .2s both}
-@keyframes dash{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-.pz{opacity:0;transform-box:fill-box;transform-origin:center;animation:pop .6s ease 2.3s forwards}
-@keyframes pop{from{opacity:0;transform:scale(.7)}to{opacity:1;transform:none}}
-.i-o{stroke-dasharray:1 1;stroke-dashoffset:1;animation:dash .7s ease-out 3.1s forwards}
-.i-in{animation-duration:.6s;animation-delay:2.6s}
-.tt{opacity:0;animation:pop2 .8s ease 3.3s forwards}
-@keyframes pop2{to{opacity:1}}
-#skip{position:absolute;right:18px;bottom:18px;z-index:3;padding:8px 16px;border:0;border-radius:20px;background:#ffffff26;color:#fff;font:inherit;cursor:pointer}
 .tabs{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0;border-bottom:2px solid var(--line)}
 .tab{padding:10px 16px;border:0;border-radius:10px 10px 0 0;background:transparent;color:var(--muted);font:600 1rem "Source Sans 3",sans-serif;cursor:pointer}
 .tab[aria-selected="true"]{background:var(--indigo);color:#fff}
-#gate,#portal{position:fixed;inset:0;z-index:90}
-#gate[hidden],#portal[hidden]{display:none}
-#gate{display:grid;align-content:center;justify-items:center;gap:10px;padding:24px;text-align:center;color:#fff;background:radial-gradient(circle at 20% 10%,#3f3cbb,transparent 40rem),radial-gradient(circle at 90% 90%,#0f8f88,transparent 38rem),#14173a;overflow:auto}
-#gate h2{font-family:Outfit,sans-serif;font-size:clamp(2rem,6vw,3.4rem)}
-.who{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));width:min(960px,100%);margin-top:18px}
-.who button{padding:28px 20px;border:1px solid #ffffff40;border-radius:20px;background:#ffffff14;color:#fff;font:inherit;cursor:pointer;backdrop-filter:blur(8px);transition:transform .3s,background .3s}
-.who button:hover{transform:translateY(-8px);background:#ffffff26}
-.who span{display:block;font-size:2.6rem}.who b{display:block;font:700 1.2rem Sora,sans-serif;margin:8px 0}.who small{opacity:.85}
+#portal{position:fixed;inset:0;z-index:90}
+#portal[hidden]{display:none}
+/* LANDING: scroll to break the prism */
+#land{height:260vh;position:relative;background:#0a0c18;color:#fff}
+.stage{position:sticky;top:0;height:100vh;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;background:radial-gradient(circle at 50% 38%,#1b1f3d,#0a0c18 62%)}
+#pr{width:min(52vmin,360px);height:auto;overflow:visible}
+#wel{text-align:center}
+#wel p{letter-spacing:.35em;font-size:.85rem;color:#9aa0c4}
+#wel h1{font:800 clamp(2.4rem,8vw,5.5rem)/1.05 Outfit,sans-serif;letter-spacing:-.02em}
+#cue{position:absolute;bottom:26px;color:#9aa0c4;font-size:.95rem;animation:cue 2s ease-in-out infinite}
+@keyframes cue{50%{transform:translateY(6px)}}
+#mini{position:absolute;left:22px;top:18px;display:flex;align-items:center;gap:10px;opacity:0}
+#mini svg{width:48px;height:40px}#mini b{font:700 1.1rem Outfit,sans-serif}
+.whosec{min-height:100vh;background:#0a0c18;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:34px;padding:40px 22px;text-align:center}
+.lock{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:center;padding:10px 20px;border:1px solid #ffffff2e;border-radius:40px}
+.lock svg{width:36px;height:30px}.lock b{font:700 1.15rem Outfit,sans-serif}.lock span{color:#f5b942;font-size:.95rem}
+.whosec h2{font:800 clamp(2rem,6vw,3.6rem) Outfit,sans-serif;margin:0}
+.who{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));width:min(960px,100%)}
+.who button{text-align:left;padding:28px 24px;border:1px solid #ffffff2e;border-radius:14px;background:transparent;color:#fff;font:inherit;cursor:pointer;transition:transform .3s,border-color .3s,background .3s;opacity:0}
+.whosec.go .who button{animation:rise .6s ease forwards}
+.whosec.go .who button:nth-child(2){animation-delay:.12s}.whosec.go .who button:nth-child(3){animation-delay:.24s}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+.who button:hover{transform:translateY(-6px);border-color:#fff;background:#ffffff0d}
+.who i{font:600 .85rem Sora,sans-serif;color:#9aa0c4;font-style:normal}
+.who b{display:block;font:700 1.3rem Sora,sans-serif;margin:34px 0 8px}
+.who small{display:block;color:#b9bdd8;margin-bottom:22px}
+.who em{font-style:normal;font-weight:600;color:#f5b942}
+@media (prefers-reduced-motion:reduce){#land{height:100vh}#cue{animation:none}.who button{opacity:1;animation:none!important}}
 #portal{overflow:auto;background:var(--bg)}
 .phead{display:flex;justify-content:space-between;gap:10px;padding:14px 22px;position:sticky;top:0;background:#f7f9fce6;backdrop-filter:blur(8px)}
 .pbody{max-width:900px;margin:auto;padding:20px 22px 80px}
@@ -539,31 +539,46 @@ Object.assign(HI, {"Magazines and research":"पत्रिकाएँ और 
 #out h3{margin:28px 0 8px}.links{padding-left:20px}.links li{margin-bottom:6px}
 .opt{display:block;width:100%;text-align:left;margin:0 0 8px;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);font:inherit;cursor:pointer}
 .opt.ok{background:#d9f5e5;border-color:#15803d}.opt.no{background:#fde4e4;border-color:#b91c1c}
-@media (prefers-reduced-motion:reduce){#intro{display:none}.who button{transition:none}}
+@media (prefers-reduced-motion:reduce){#intro{display:none}.who button{transition:none;opacity:1;animation:none!important}.aura{animation:none}}
 </style>
 <noscript><style>#intro,#gate{display:none}</style></noscript>
 <script>
 const $ = id => document.getElementById(id);
 
-// OPENING ANIMATION: a plane flies past, light splits through a prism, then the doors open
-const intro = $("intro");
-const endIntro = () => intro.remove();
-$("dr").addEventListener("animationend", endIntro);
-setTimeout(endIntro, 8000);
-$("skip").onclick = endIntro;
+// LANDING: scrolling breaks the prism and each piece flies off in its own direction
+const shards = [...document.querySelectorAll(".sh")];
+const CEN = [[200,127],[130,257],[270,257],[200,213]], DIR = [[.25,-1,-12],[-1,-.3,-20],[1,-.15,20],[-.2,1,15]];
+const cl = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), ease = t => t * t * (3 - 2 * t);
+function frame(){
+  const L = $("land"), r = L.getBoundingClientRect();
+  const p = cl(-r.top / Math.max(1, L.offsetHeight - innerHeight));
+  const e = ease(cl((p - .1) / .7));
+  shards.forEach((s, i) => {
+    const [cx, cy] = CEN[i], [dx, dy, rt] = DIR[i];
+    s.setAttribute("transform", `translate(${cx + dx*900*e} ${cy + dy*900*e}) rotate(${rt*6*e}) translate(${-cx} ${-cy})`);
+    s.style.opacity = 1 - cl((p - .7) / .2);
+  });
+  $("wel").style.opacity = 1 - cl(p / .22);
+  $("wel").style.transform = `translateY(${-p * 60}px)`;
+  $("cue").style.opacity = 1 - cl(p / .08);
+  $("mini").style.opacity = cl((p - .82) / .1);
+}
+addEventListener("scroll", frame, {passive:true}); addEventListener("resize", frame); frame();
+new IntersectionObserver((es, o) => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("go"); o.unobserve(e.target); } }), {threshold:.3}).observe($("who"));
 
 // WHO ARE YOU: students open their own page, administrators go to the main site
+const openPortal = () => { $("portal").hidden = false; document.body.style.overflow = "hidden"; };
+const closePortal = () => { $("portal").hidden = true; document.body.style.overflow = ""; };
 document.querySelectorAll("[data-go]").forEach(b => b.onclick = () => {
   const g = b.dataset.go;
-  $("gate").hidden = true;
-  if (g === "student") { $("portal").hidden = false; document.body.style.overflow = "hidden"; }
-  else { document.querySelector("[name=Level]").value = g === "school" ? "School" : "College"; scrollTo(0, 0); }
+  if (g === "student") return openPortal();
+  document.querySelector("[name=Level]").value = g === "school" ? "School" : "College";
+  $("site").scrollIntoView({behavior:"smooth"});
 });
-const showGate = () => { $("portal").hidden = true; $("gate").hidden = false; document.body.style.overflow = ""; };
-$("back").onclick = showGate;
-$("reopen").onclick = e => { e.preventDefault(); showGate(); };
-$("tosite").onclick = () => { $("portal").hidden = true; document.body.style.overflow = ""; scrollTo(0, 0); };
-$("openPortal").onclick = () => { $("portal").hidden = false; document.body.style.overflow = "hidden"; };
+$("back").onclick = () => { closePortal(); $("who").scrollIntoView(); };
+$("tosite").onclick = () => { closePortal(); $("site").scrollIntoView(); };
+$("reopen").onclick = e => { e.preventDefault(); $("who").scrollIntoView({behavior:"smooth"}); };
+$("openPortal").onclick = openPortal;
 
 // FORM: show the fields that fit the level
 function fields(){
@@ -637,7 +652,7 @@ $("show").onclick = () => {
   $("sendq").onclick = () => { const t = $("sq").value.trim(); if (t) location.href = `https://wa.me/${PHONE}?text=${encodeURIComponent("Student question for Project Prism (" + who + "):\n" + t)}`; };
   $("out").scrollIntoView({behavior:"smooth"});
 };
-Object.assign(HI, {"Welcome to Project Prism":"Project Prism में आपका स्वागत है","Who are you?":"आप कौन हैं?","I’m a student":"मैं विद्यार्थी हूँ","School administration":"स्कूल प्रशासन","College administration":"कॉलेज प्रशासन","Your student page":"आपका विद्यार्थी पेज","Show my page":"मेरा पेज दिखाएँ"});
+Object.assign(HI, {"Welcome to Project Prism":"Project Prism में आपका स्वागत है","Who are you?":"आप कौन हैं?","Welcome. How would you like to enter?":"स्वागत है। आप कैसे प्रवेश करना चाहेंगे?","powered by Shalini Ade":"शालिनी आडे द्वारा संचालित","I’m a student":"मैं विद्यार्थी हूँ","School administration":"स्कूल प्रशासन","College administration":"कॉलेज प्रशासन","Your student page":"आपका विद्यार्थी पेज","Show my page":"मेरा पेज दिखाएँ"});
 </script>
 </body>
 </html>
