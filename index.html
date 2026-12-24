@@ -117,6 +117,44 @@ dialog::backdrop{background:#0d1030e6}
 </style>
 </head>
 <body>
+<div id="intro" aria-hidden="true">
+  <div class="door" id="dl"></div><div class="door" id="dr"></div>
+  <div id="stage"><svg viewBox="0 0 800 450" preserveAspectRatio="xMidYMid slice">
+    <g fill="#fff" opacity=".7"><circle cx="90" cy="60" r="1.6"/><circle cx="210" cy="120" r="1.2"/><circle cx="330" cy="45" r="1.8"/><circle cx="520" cy="70" r="1.3"/><circle cx="640" cy="40" r="1.7"/><circle cx="730" cy="110" r="1.2"/><circle cx="60" cy="200" r="1.3"/><circle cx="150" cy="370" r="1.5"/><circle cx="700" cy="400" r="1.4"/><circle cx="600" cy="330" r="1.1"/><circle cx="260" cy="410" r="1.2"/><circle cx="450" cy="30" r="1.1"/></g>
+    <path class="trail" pathLength="1" d="M-100 280L900 130" stroke="#fff" stroke-opacity=".5" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <g class="plane" fill="#fff"><path d="M-40 0Q-40-7-25-8L30-8Q48-6 52 0Q48 6 30 8L-25 8Q-40 7-40 0Z"/><path d="M-5 0L-28-30L-15-30L15 0Z"/><path d="M-5 0L-28 30L-15 30L15 0Z"/><path d="M-38 0L-50-14L-44-14L-30 0Z"/><path d="M-38 0L-50 14L-44 14L-30 0Z"/></g>
+    <path class="pz" d="M400 110L490 300H310Z" fill="#8c8ae6" fill-opacity=".2" stroke="#fff" stroke-width="3" stroke-linejoin="round"/>
+    <g fill="none" stroke-linecap="round"><path class="i-o i-in" pathLength="1" d="M120 270L346 234" stroke="#fff" stroke-width="6"/><path class="i-o" pathLength="1" d="M456 228L800 120" stroke="#6d63ff" stroke-opacity=".28" stroke-width="20" style="animation-delay:3.1s"/><path class="i-o" pathLength="1" d="M456 228L800 120" stroke="#6d63ff" stroke-width="7" style="animation-delay:3.1s"/><path class="i-o" pathLength="1" d="M456 228L800 205" stroke="#22d3ee" stroke-opacity=".28" stroke-width="20" style="animation-delay:3.22s"/><path class="i-o" pathLength="1" d="M456 228L800 205" stroke="#22d3ee" stroke-width="7" style="animation-delay:3.22s"/><path class="i-o" pathLength="1" d="M456 228L800 290" stroke="#34d399" stroke-opacity=".28" stroke-width="20" style="animation-delay:3.34s"/><path class="i-o" pathLength="1" d="M456 228L800 290" stroke="#34d399" stroke-width="7" style="animation-delay:3.34s"/><path class="i-o" pathLength="1" d="M456 228L800 375" stroke="#fbbf24" stroke-opacity=".28" stroke-width="20" style="animation-delay:3.46s"/><path class="i-o" pathLength="1" d="M456 228L800 375" stroke="#fbbf24" stroke-width="7" style="animation-delay:3.46s"/></g>
+    <g text-anchor="middle" class="tt"><text x="400" y="388" font-size="46" font-weight="800" fill="#fff" font-family="Outfit,sans-serif">Project Prism</text><text x="400" y="422" font-size="20" fill="#8fe0da" font-family="Sora,sans-serif" letter-spacing="3">LEARN. BUILD. SHARE.</text></g>
+  </svg></div>
+  <button id="skip" type="button">Skip</button>
+</div>
+<div id="gate" role="dialog" aria-label="Choose how you want to enter">
+  <h2>Welcome to Project Prism</h2><p>Who are you?</p>
+  <div class="who">
+    <button type="button" data-go="student"><span>🎓</span><b>I’m a student</b><small>Quizzes, reading and resources for your class</small></button>
+    <button type="button" data-go="school"><span>🏫</span><b>School administration</b><small>Invite a session to your school</small></button>
+    <button type="button" data-go="college"><span>🏛️</span><b>College administration</b><small>Invite a session to your college</small></button>
+  </div>
+</div>
+<div id="portal" hidden>
+  <div class="phead"><button type="button" id="back" class="btn alt">← Back</button><button type="button" id="tosite" class="btn alt">Main website</button></div>
+  <div class="pbody">
+  <h2>Your student page</h2>
+  <p class="lead">Tell me about yourself and I’ll show reading, practice and a quiz that fit you.</p>
+  <div class="pform">
+    <label>I study in<select id="lvl"><option>School</option><option>College</option></select></label>
+    <label id="fcls">Class<select id="cls"><option>6–8</option><option>9–10</option><option>11–12</option></select></label>
+    <label id="fstr" hidden>Stream<select id="strm"><option>Science (PCM)</option><option>Science (PCB)</option><option>Commerce</option><option>Arts</option></select></label>
+    <label id="fyr" hidden>Year<select id="yr"><option>1st year</option><option>2nd year</option><option>3rd year</option><option>4th year</option></select></label>
+    <label id="fbr" hidden>Branch<select id="br"><option value="cs">Computer Science, IT, AIML or Data Science</option><option value="elec">Electronics or Electrical</option><option value="core">Mechanical, Civil or another branch</option></select></label>
+    <label>I’m curious about<select id="int"><option value="both">Technology and environment</option><option value="tech">Technology and coding</option><option value="env">Environment and climate</option></select></label>
+  </div>
+  <button type="button" class="btn" id="show">Show my page</button>
+  <div id="out"></div>
+  </div>
+</div>
+
 <nav class="wrap"><strong class="brand"><svg class="logo" viewBox="0 0 48 40" aria-hidden="true">
 <path d="M1 25L17 21" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
 <g stroke-width="3" stroke-linecap="round"><path class="shine" d="M28 18L46 10" stroke="#6d63ff"/><path class="shine" d="M30 22L46 21" stroke="#14b8a6"/><path class="shine" d="M32 26L46 32" stroke="#f59e0b"/></g>
@@ -237,37 +275,8 @@ dialog::backdrop{background:#0d1030e6}
 
 <section id="students" class="wrap">
   <h2>For students</h2>
-  <p class="lead">No sign-up needed. Try a quick quiz, find a starting path and ask me anything.</p>
-  <div class="grid">
-    <article class="card body"><h3>Quick quiz</h3><div id="quiz"></div></article>
-    <article class="card body"><h3>Find your starting path</h3>
-      <label>I’m in<select id="lvl"><option>School</option><option selected>College</option></select></label>
-      <label>I’m curious about<select id="int"><option value="web">Websites</option><option value="ai">AI and data</option><option value="iot">Robots and electronics</option><option value="design">Design</option></select></label>
-      <button class="btn" id="go" type="button">Show my path</button>
-      <div id="path" role="status"></div></article>
-    <article class="card body"><h3>Free places to learn</h3><ul class="links">
-      <li><a href="https://nptel.ac.in" target="_blank" rel="noopener">NPTEL: free college courses</a></li>
-      <li><a href="https://developer.mozilla.org/en-US/docs/Learn" target="_blank" rel="noopener">MDN: learn web development</a></li>
-      <li><a href="https://www.freecodecamp.org" target="_blank" rel="noopener">freeCodeCamp: coding practice</a></li>
-      <li><a href="https://www.kaggle.com/learn" target="_blank" rel="noopener">Kaggle Learn: data and AI</a></li>
-      <li><a href="https://cs50.harvard.edu/x/" target="_blank" rel="noopener">CS50: computer science basics</a></li></ul></article>
-    <article class="card body"><h3>Magazines and research</h3>
-      <p class="meta">To stay aware of climate, food, AI and technology. Links open in a new tab.</p>
-      <p><b>Magazines</b></p><ul class="links">
-      <li><a href="https://www.downtoearth.org.in" target="_blank" rel="noopener">Down To Earth: environment in India</a></li>
-      <li><a href="https://www.scientificamerican.com" target="_blank" rel="noopener">Scientific American</a></li>
-      <li><a href="https://spectrum.ieee.org" target="_blank" rel="noopener">IEEE Spectrum: engineering and AI</a></li>
-      <li><a href="https://www.technologyreview.com" target="_blank" rel="noopener">MIT Technology Review</a></li></ul>
-      <p><b>Research papers and reports</b></p><ul class="links">
-      <li><a href="https://www.ipcc.ch/report/ar6/syr/" target="_blank" rel="noopener">IPCC Sixth Assessment Synthesis Report (climate)</a></li>
-      <li><a href="https://doi.org/10.1126/science.aaq0216" target="_blank" rel="noopener">Poore and Nemecek, 2018: food and the environment</a></li>
-      <li><a href="https://arxiv.org/abs/1706.03762" target="_blank" rel="noopener">“Attention Is All You Need” (how modern AI models work)</a></li></ul>
-      <p class="meta">Papers are hard at first. Read the abstract and conclusion before the rest.</p></article>
-    <article class="card body"><h3>Ask Shalini</h3><p class="meta">About tech, projects, careers or anything on your mind.</p>
-      <textarea id="sq" rows="3" placeholder="Type your question" aria-label="Your question"></textarea>
-      <button class="btn" id="sendq" type="button">Send on WhatsApp</button></article>
-    <article class="card body"><h3>Thought for this week</h3><p>What is one small thing I can change this week, and why does it matter to me?</p></article>
-  </div>
+  <p class="lead">Pick your class or year and branch, and get a quiz, magazines, research reading and free resources that fit you.</p>
+  <button class="btn" id="openPortal" type="button">Open the student page</button>
 </section>
 
 <section id="contact" class="wrap">
@@ -288,6 +297,7 @@ dialog::backdrop{background:#0d1030e6}
 
 <footer>
   <div class="wrap">
+    <p><a href="#" id="reopen">Switch view (student or administration)</a></p>
     <h3>Project Prism</h3>
     <p>Peer-led learning and live project demos by Shalini Ade. Visiting campuses in Balaghat and beyond.</p>
     <p><a href="tel:+919111643973">Call +91 91116 43973</a><a href="https://wa.me/919111643973">WhatsApp</a></p>
@@ -463,54 +473,6 @@ document.getElementById("ask").onsubmit = e => {
   i.value = "";
 };
 </script>
-<style>.links{padding-left:20px}.links li{margin-bottom:6px}#quiz button{display:block;width:100%;text-align:left;margin:0 0 8px;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);font:inherit;cursor:pointer}#quiz button.ok{background:#d9f5e5;border-color:#15803d}#quiz button.no{background:#fde4e4;border-color:#b91c1c}#path{margin-top:14px}#students label,#students textarea{margin-bottom:12px;display:block}</style>
-<script>
-// STUDENT QUIZ: edit questions here. a = number of the correct option (starting at 0)
-const QUIZ = [
-  {q:"Time complexity of binary search?", o:["O(n)","O(log n)","O(n²)","O(1)"], a:1},
-  {q:"Which data structure follows LIFO?", o:["Queue","Stack","Tree","Graph"], a:1},
-  {q:"What does SQL stand for?", o:["Structured Query Language","Simple Question Language","System Quality Logic","Standard Queue List"], a:0},
-  {q:"Which protocol is used for secure web browsing?", o:["HTTP","FTP","HTTPS","SMTP"], a:2},
-  {q:"Which of these is a renewable energy source?", o:["Coal","Solar power","Diesel","Natural gas"], a:1}
-];
-let qi = 0, score = 0;
-function showQ(){
-  const box = document.getElementById("quiz");
-  if (qi >= QUIZ.length) {
-    box.innerHTML = `<p><b>You scored ${score} out of ${QUIZ.length}.</b></p><button type="button" id="again">Try again</button>`;
-    document.getElementById("again").onclick = () => { qi = 0; score = 0; showQ(); };
-    return;
-  }
-  const q = QUIZ[qi];
-  box.innerHTML = `<p class="meta">Question ${qi + 1} of ${QUIZ.length}</p><p><b>${q.q}</b></p>` + q.o.map((t,i) => `<button type="button" data-i="${i}">${t}</button>`).join("");
-  box.querySelectorAll("button").forEach(b => b.onclick = () => {
-    const i = +b.dataset.i;
-    if (i === q.a) score++;
-    box.querySelectorAll("button").forEach((x,j) => { x.disabled = true; x.className = j === q.a ? "ok" : (j === i ? "no" : ""); });
-    setTimeout(() => { qi++; showQ(); }, 1100);
-  });
-}
-showQ();
-
-// STARTING PATHS: edit or add paths here
-const PATHS = {
-  web:{role:"Web developer intern", learn:"HTML, CSS and JavaScript", build:"your own portfolio website"},
-  ai:{role:"AI or data intern", learn:"Python, then pandas and basic machine learning", build:"a small model on a public dataset"},
-  iot:{role:"Embedded or IoT intern", learn:"Arduino or ESP32, sensors and motor drivers", build:"a line-following robot car"},
-  design:{role:"UI/UX design intern", learn:"Figma and design thinking", build:"a redesign of an app screen you use daily"}
-};
-document.getElementById("go").onclick = () => {
-  const p = PATHS[document.getElementById("int").value];
-  const school = document.getElementById("lvl").value === "School";
-  document.getElementById("path").textContent = (school ? "A good first step: learn " : `A future role to aim for: ${p.role}. Start by learning `) + p.learn + ". First project idea: " + p.build + ". These are starting ideas, not a guarantee of a job.";
-};
-
-document.getElementById("sendq").onclick = () => {
-  const t = document.getElementById("sq").value.trim();
-  if (t) location.href = `https://wa.me/${PHONE}?text=${encodeURIComponent("Student question for Project Prism:\n" + t)}`;
-};
-Object.assign(HI, {"For students":"विद्यार्थियों के लिए","Quick quiz":"क्विक क्विज़","Find your starting path":"अपना शुरुआती रास्ता खोजें","Free places to learn":"मुफ़्त सीखने की जगहें","Ask Shalini":"शालिनी से पूछें","Thought for this week":"इस हफ़्ते का विचार","Show my path":"मेरा रास्ता दिखाएँ","Send on WhatsApp":"WhatsApp पर भेजें"});
-</script>
 <style>
 #chatBtn{padding:0;background:none;box-shadow:none;width:76px;height:88px;bottom:14px;animation:bob 3s ease-in-out infinite;filter:drop-shadow(0 8px 10px #0003)}
 #chatBtn:hover{transform:scale(1.1)}
@@ -538,6 +500,144 @@ btn.addEventListener("click", () => tip.classList.remove("on"));
 setTimeout(() => { if (chat.hidden) tip.classList.add("on"); }, 3000);
 setTimeout(() => tip.classList.remove("on"), 9000);
 Object.assign(HI, {"Magazines and research":"पत्रिकाएँ और शोध","Hi! Ask me anything":"नमस्ते! कुछ भी पूछिए"});
+</script>
+<style>
+#intro{position:fixed;inset:0;z-index:100;overflow:hidden}
+.door{position:absolute;top:0;bottom:0;width:50.3%;z-index:1;background:linear-gradient(#1b1f4b,#0b0d27)}
+#dl{left:0;animation:dl 1.1s cubic-bezier(.7,0,.3,1) 4.4s forwards}
+#dr{right:0;animation:dr 1.1s cubic-bezier(.7,0,.3,1) 4.4s forwards}
+@keyframes dl{to{transform:translateX(-101%)}}@keyframes dr{to{transform:translateX(101%)}}
+#stage{position:absolute;inset:0;z-index:2;animation:sout .5s ease 4s forwards}
+#stage svg{width:100%;height:100%}
+@keyframes sout{to{opacity:0}}
+.plane{animation:fly 2.2s cubic-bezier(.4,0,.6,1) .2s both}
+@keyframes fly{from{transform:translate(-100px,280px) rotate(-8.5deg) scale(1.4)}to{transform:translate(900px,130px) rotate(-8.5deg) scale(1.4)}}
+.trail{stroke-dasharray:1 1;animation:dash 2.2s cubic-bezier(.4,0,.6,1) .2s both}
+@keyframes dash{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+.pz{opacity:0;transform-box:fill-box;transform-origin:center;animation:pop .6s ease 2.3s forwards}
+@keyframes pop{from{opacity:0;transform:scale(.7)}to{opacity:1;transform:none}}
+.i-o{stroke-dasharray:1 1;stroke-dashoffset:1;animation:dash .7s ease-out 3.1s forwards}
+.i-in{animation-duration:.6s;animation-delay:2.6s}
+.tt{opacity:0;animation:pop2 .8s ease 3.3s forwards}
+@keyframes pop2{to{opacity:1}}
+#skip{position:absolute;right:18px;bottom:18px;z-index:3;padding:8px 16px;border:0;border-radius:20px;background:#ffffff26;color:#fff;font:inherit;cursor:pointer}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0;border-bottom:2px solid var(--line)}
+.tab{padding:10px 16px;border:0;border-radius:10px 10px 0 0;background:transparent;color:var(--muted);font:600 1rem "Source Sans 3",sans-serif;cursor:pointer}
+.tab[aria-selected="true"]{background:var(--indigo);color:#fff}
+#gate,#portal{position:fixed;inset:0;z-index:90}
+#gate[hidden],#portal[hidden]{display:none}
+#gate{display:grid;align-content:center;justify-items:center;gap:10px;padding:24px;text-align:center;color:#fff;background:radial-gradient(circle at 20% 10%,#3f3cbb,transparent 40rem),radial-gradient(circle at 90% 90%,#0f8f88,transparent 38rem),#14173a;overflow:auto}
+#gate h2{font-family:Outfit,sans-serif;font-size:clamp(2rem,6vw,3.4rem)}
+.who{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));width:min(960px,100%);margin-top:18px}
+.who button{padding:28px 20px;border:1px solid #ffffff40;border-radius:20px;background:#ffffff14;color:#fff;font:inherit;cursor:pointer;backdrop-filter:blur(8px);transition:transform .3s,background .3s}
+.who button:hover{transform:translateY(-8px);background:#ffffff26}
+.who span{display:block;font-size:2.6rem}.who b{display:block;font:700 1.2rem Sora,sans-serif;margin:8px 0}.who small{opacity:.85}
+#portal{overflow:auto;background:var(--bg)}
+.phead{display:flex;justify-content:space-between;gap:10px;padding:14px 22px;position:sticky;top:0;background:#f7f9fce6;backdrop-filter:blur(8px)}
+.pbody{max-width:900px;margin:auto;padding:20px 22px 80px}
+.pform{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin:22px 0}
+#out h3{margin:28px 0 8px}.links{padding-left:20px}.links li{margin-bottom:6px}
+.opt{display:block;width:100%;text-align:left;margin:0 0 8px;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);font:inherit;cursor:pointer}
+.opt.ok{background:#d9f5e5;border-color:#15803d}.opt.no{background:#fde4e4;border-color:#b91c1c}
+@media (prefers-reduced-motion:reduce){#intro{display:none}.who button{transition:none}}
+</style>
+<noscript><style>#intro,#gate{display:none}</style></noscript>
+<script>
+const $ = id => document.getElementById(id);
+
+// OPENING ANIMATION: a plane flies past, light splits through a prism, then the doors open
+const intro = $("intro");
+const endIntro = () => intro.remove();
+$("dr").addEventListener("animationend", endIntro);
+setTimeout(endIntro, 8000);
+$("skip").onclick = endIntro;
+
+// WHO ARE YOU: students open their own page, administrators go to the main site
+document.querySelectorAll("[data-go]").forEach(b => b.onclick = () => {
+  const g = b.dataset.go;
+  $("gate").hidden = true;
+  if (g === "student") { $("portal").hidden = false; document.body.style.overflow = "hidden"; }
+  else { document.querySelector("[name=Level]").value = g === "school" ? "School" : "College"; scrollTo(0, 0); }
+});
+const showGate = () => { $("portal").hidden = true; $("gate").hidden = false; document.body.style.overflow = ""; };
+$("back").onclick = showGate;
+$("reopen").onclick = e => { e.preventDefault(); showGate(); };
+$("tosite").onclick = () => { $("portal").hidden = true; document.body.style.overflow = ""; scrollTo(0, 0); };
+$("openPortal").onclick = () => { $("portal").hidden = false; document.body.style.overflow = "hidden"; };
+
+// FORM: show the fields that fit the level
+function fields(){
+  const school = $("lvl").value === "School";
+  $("fcls").hidden = !school; $("fstr").hidden = !(school && $("cls").value === "11–12");
+  $("fyr").hidden = school; $("fbr").hidden = school;
+}
+["lvl","cls"].forEach(i => $(i).onchange = fields);
+fields();
+
+// LINKS: [text, url]. Edit or add freely.
+const A = (t,u) => [t,u];
+const R = {
+  school:[A("Khan Academy: free lessons for every class","https://www.khanacademy.org"),A("Scratch: learn coding by making games","https://scratch.mit.edu"),A("Hour of Code: short coding activities","https://hourofcode.com"),A("NCERT: free textbooks","https://ncert.nic.in/textbook.php")],
+  cs:[A("NPTEL: free college courses","https://nptel.ac.in"),A("CS50: computer science basics","https://cs50.harvard.edu/x/"),A("freeCodeCamp: coding practice","https://www.freecodecamp.org"),A("Kaggle Learn: data and AI","https://www.kaggle.com/learn"),A("MDN: learn web development","https://developer.mozilla.org/en-US/docs/Learn")],
+  elec:[A("Arduino: learn the basics","https://docs.arduino.cc/learn/"),A("Tinkercad: build and simulate circuits","https://www.tinkercad.com/circuits"),A("NPTEL: free college courses","https://nptel.ac.in"),A("SWAYAM: free online courses","https://swayam.gov.in")],
+  core:[A("NPTEL: free college courses","https://nptel.ac.in"),A("SWAYAM: free online courses","https://swayam.gov.in"),A("Tinkercad: 3D design and circuits","https://www.tinkercad.com"),A("Khan Academy: physics and maths basics","https://www.khanacademy.org")]
+};
+const MAG = {
+  c:{tech:[A("IEEE Spectrum: engineering and AI","https://spectrum.ieee.org"),A("MIT Technology Review","https://www.technologyreview.com")],env:[A("Down To Earth: environment in India","https://www.downtoearth.org.in"),A("Scientific American: science news","https://www.scientificamerican.com")]},
+  s:{tech:[A("Scientific American: science news","https://www.scientificamerican.com"),A("IEEE Spectrum (for older students)","https://spectrum.ieee.org")],env:[A("NASA Climate Kids","https://climatekids.nasa.gov"),A("Down To Earth: environment in India","https://www.downtoearth.org.in")]}
+};
+const PAP = {
+  c:{tech:[A("“Attention Is All You Need”: how modern AI models work","https://arxiv.org/abs/1706.03762")],env:[A("IPCC Sixth Assessment Synthesis Report","https://www.ipcc.ch/report/ar6/syr/"),A("Poore and Nemecek (2018): food and the environment","https://doi.org/10.1126/science.aaq0216")]},
+  s:{tech:[A("Teachable Machine: try AI in your browser","https://teachablemachine.withgoogle.com")],env:[A("Our World in Data: CO2 and greenhouse gas emissions","https://ourworldindata.org/co2-and-greenhouse-gas-emissions"),A("NASA: climate science explained","https://science.nasa.gov/climate-change/")]}
+};
+
+// QUIZ BANKS: a = number of the right option, starting from 0
+const Q = (q,o,a) => ({q,o,a});
+const BANKS = {
+  s1:[Q("Which part of a plant makes food using sunlight?",["Leaves","Roots","Seeds","Stem"],0),Q("Which gas do plants take in for photosynthesis?",["Oxygen","Carbon dioxide","Nitrogen","Hydrogen"],1),Q("Which of these is a renewable source of energy?",["Coal","Petrol","Wind","Diesel"],2),Q("What does CPU stand for?",["Central Processing Unit","Computer Power Unit","Central Program Utility","Core Printing Unit"],0),Q("Which habit reduces plastic waste?",["Reusing a cloth bag","Burning plastic","Throwing it in rivers","Burying it in the garden"],0)],
+  s2:[Q("What does the greenhouse effect do?",["Traps heat in the atmosphere","Cools the Earth","Makes oxygen","Stops rain"],0),Q("What is the binary number 101 in decimal?",["3","4","5","6"],2),Q("Which gas is the biggest cause of human-driven global warming?",["Carbon dioxide","Oxygen","Helium","Argon"],0),Q("A machine learning model mainly learns from what?",["Data","Wires","Batteries","Screens"],0),Q("Ohm’s law is:",["V = I × R","V = I + R","V = I / R","V = R − I"],0)],
+  cs:[Q("Time complexity of binary search?",["O(n)","O(log n)","O(n²)","O(1)"],1),Q("Which data structure follows LIFO?",["Queue","Stack","Tree","Graph"],1),Q("What does SQL stand for?",["Structured Query Language","Simple Question Language","System Quality Logic","Standard Queue List"],0),Q("What does DFS stand for in graph traversal?",["Direct File System","Depth First Search","Data Flow Structure","Dynamic Function Set"],1),Q("Which OSI layer handles routing?",["Physical","Data Link","Network","Transport"],2)],
+  core:[Q("What is the SI unit of force?",["Joule","Newton","Watt","Pascal"],1),Q("What is commonly used to reinforce concrete?",["Steel bars","Glass","Wood chips","Plastic sheets"],0),Q("What is the SI unit of electrical resistance?",["Volt","Ampere","Ohm","Farad"],2),Q("“Every action has an equal and opposite reaction” is which law?",["Newton’s first","Newton’s second","Newton’s third","Ohm’s"],2),Q("Which device turns sunlight into electricity?",["Photovoltaic cell","Diesel engine","Transformer","Fuse"],0)]
+};
+function quiz(el, bank){
+  let i = 0, score = 0;
+  (function ask(){
+    if (i >= bank.length) { el.innerHTML = `<p><b>You scored ${score} out of ${bank.length}.</b></p><button class="btn" type="button">Try again</button>`; el.querySelector("button").onclick = () => { i = 0; score = 0; ask(); }; return; }
+    const q = bank[i];
+    el.innerHTML = `<p class="meta">Question ${i + 1} of ${bank.length}</p><p><b>${q.q}</b></p>` + q.o.map((t,k) => `<button class="opt" type="button" data-k="${k}">${t}</button>`).join("");
+    el.querySelectorAll(".opt").forEach(b => b.onclick = () => {
+      const k = +b.dataset.k; if (k === q.a) score++;
+      el.querySelectorAll(".opt").forEach((x,j) => { x.disabled = true; x.className = "opt " + (j === q.a ? "ok" : j === k ? "no" : ""); });
+      setTimeout(() => { i++; ask(); }, 1100);
+    });
+  })();
+}
+
+// BUILD THE PAGE for this student
+const ul = a => `<ul class="links">${a.map(([t,u]) => `<li><a href="${u}" target="_blank" rel="noopener">${t}</a></li>`).join("")}</ul>`;
+$("show").onclick = () => {
+  const school = $("lvl").value === "School", it = $("int").value, g = school ? "s" : "c";
+  const pick = o => it === "both" ? [...o.tech, ...o.env] : o[it];
+  const who = school ? `Class ${$("cls").value}${$("cls").value === "11–12" ? ", " + $("strm").value : ""}` : `${$("yr").value}, ${$("br").selectedOptions[0].text}`;
+  const res = school ? R.school : R[$("br").value];
+  const bank = school ? ($("cls").value === "6–8" ? "s1" : "s2") : ($("br").value === "cs" ? "cs" : "core");
+  const tabs = [
+    ["Resources", ul(res)],
+    ["Magazines", ul(pick(MAG[g]))],
+    [school ? "Easy reading" : "Research papers", ul(pick(PAP[g])) + `<p class="meta">${school ? "Research papers come later. These explainers are a good start." : "Papers are hard at first. Read the abstract and conclusion before the rest."}</p>`],
+    ["Quiz", `<div id="qz"></div>`],
+    ["Ask Shalini", `<textarea id="sq" rows="3" placeholder="Type your question" aria-label="Your question" style="width:100%;padding:10px;border:1px solid var(--line);border-radius:8px;font:inherit"></textarea><button class="btn" id="sendq" type="button" style="margin-top:10px">Send on WhatsApp</button>`]
+  ];
+  $("out").innerHTML = `<h3>Showing for: ${who}</h3><div class="tabs" role="tablist">${tabs.map((t,i) => `<button type="button" role="tab" class="tab" data-i="${i}" aria-selected="${i === 0}">${t[0]}</button>`).join("")}</div>${tabs.map((t,i) => `<div class="tpanel" role="tabpanel" data-i="${i}" ${i ? "hidden" : ""}>${t[1]}</div>`).join("")}`;
+  $("out").querySelectorAll(".tab").forEach(b => b.onclick = () => {
+    $("out").querySelectorAll(".tab").forEach(x => x.setAttribute("aria-selected", x === b));
+    $("out").querySelectorAll(".tpanel").forEach(p => p.hidden = p.dataset.i !== b.dataset.i);
+  });
+    quiz($("qz"), BANKS[bank]);
+  $("sendq").onclick = () => { const t = $("sq").value.trim(); if (t) location.href = `https://wa.me/${PHONE}?text=${encodeURIComponent("Student question for Project Prism (" + who + "):\n" + t)}`; };
+  $("out").scrollIntoView({behavior:"smooth"});
+};
+Object.assign(HI, {"Welcome to Project Prism":"Project Prism में आपका स्वागत है","Who are you?":"आप कौन हैं?","I’m a student":"मैं विद्यार्थी हूँ","School administration":"स्कूल प्रशासन","College administration":"कॉलेज प्रशासन","Your student page":"आपका विद्यार्थी पेज","Show my page":"मेरा पेज दिखाएँ"});
 </script>
 </body>
 </html>
