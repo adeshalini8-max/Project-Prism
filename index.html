@@ -3,7 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Project Prism | Practical sessions and live demos on campus</title>
+<title>Project Prism by Shalini Ade | Tech and Growth Sessions for Schools and Colleges</title>
+<meta name="description" content="Project Prism by Shalini Ade brings hands-on tech sessions, live project demos, soft skills and climate and inner-growth talks to schools and colleges in Balaghat and beyond.">
+<link rel="canonical" href="https://adeshalini8-max.github.io/Project-Prism/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Project Prism by Shalini Ade">
+<meta property="og:description" content="Project Prism by Shalini Ade brings hands-on tech sessions, live project demos, soft skills and climate and inner-growth talks to schools and colleges in Balaghat and beyond.">
+<meta property="og:url" content="https://adeshalini8-max.github.io/Project-Prism/">
+<meta property="og:image" content="https://adeshalini8-max.github.io/Project-Prism/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Organization","name":"Project Prism","url":"https://adeshalini8-max.github.io/Project-Prism/","founder":{"@type":"Person","name":"Shalini Ade"},"description":"Project Prism by Shalini Ade brings hands-on tech sessions, live project demos, soft skills and climate and inner-growth talks to schools and colleges in Balaghat and beyond.","areaServed":"Balaghat, Madhya Pradesh, India","telephone":"+919111643973","sameAs":["https://www.linkedin.com/in/shaliniade/","https://www.instagram.com/shal_inio/","https://www.facebook.com/profile.php?id=100092501141172","https://adeshalini8-max.github.io/shalini-portfolio/"]}
+</script>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&family=Outfit:wght@600;800&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
 <style>
 /* EDIT COLOURS HERE */
@@ -333,14 +344,13 @@ document.getElementById("copy").addEventListener("click", async () => {
 </script>
 <button id="langBtn" type="button">हिन्दी</button>
 <button id="chatBtn" type="button" aria-expanded="false">💬 Ask</button>
-<div id="chat" hidden><div id="log" aria-live="polite"></div><div id="chips"></div><form id="ask"><input id="q" placeholder="Type your question / सवाल लिखें" aria-label="Your question" autocomplete="off" required><button class="btn">Send</button></form></div>
+<div id="chat" hidden><div id="log" aria-live="polite"></div><form id="ask"><input id="q" placeholder="Type your question / सवाल लिखें" aria-label="Your question" autocomplete="off" required><button class="btn">Send</button></form></div>
 <style>
 #langBtn,#chatBtn{position:fixed;z-index:20;bottom:18px;padding:11px 18px;border:0;border-radius:30px;background:#3f3cbb;color:#fff;font:600 1rem system-ui;cursor:pointer;box-shadow:0 6px 20px #0004}
 #langBtn{left:18px}#chatBtn{right:18px}
 #chat{position:fixed;z-index:20;right:18px;bottom:74px;width:min(340px,calc(100vw - 36px));background:#fff;border:1px solid #dde2ee;border-radius:16px;padding:12px;box-shadow:0 18px 50px #0004}
 #log{height:min(300px,45vh);overflow-y:auto}
 #log p{margin-bottom:8px;padding:8px 12px;border-radius:12px;background:#eef0fb;color:#1b1f4b}
-#chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}#chips button{padding:5px 11px;border:1px solid #3f3cbb;border-radius:20px;background:#fff;color:#3f3cbb;font:600 .85rem system-ui;cursor:pointer}#chips button:hover{background:#eef0fb}#log p a{color:#3f3cbb;font-weight:600}
 #log p.me{background:#3f3cbb;color:#fff;margin-left:40px}
 #ask{display:flex;gap:6px;margin:0}#ask input{margin:0}#ask .btn{margin:0}
 </style>
@@ -368,85 +378,29 @@ document.getElementById("langBtn").onclick = e => {
 document.getElementById("filters").addEventListener("click", translate);
 
 // CHATBOT: each entry is [keywords, English answer, Hindi answer]
-// Keywords match by prefix, tolerate 1 typo (5+ letters), and the entry with the most hits wins.
 const FAQ = [
-  [["topic","session","cover","teach","learn","विषय","सिखा","सेशन"], "Sessions cover AI and tech, live project demos, problem-solving, mentorship, soft skills, climate change, veganism and introspection.", "सेशन में AI और तकनीक, लाइव डेमो, समस्या-समाधान, मार्गदर्शन, सॉफ्ट स्किल्स, जलवायु परिवर्तन, वीगनिज़्म और आत्मचिंतन शामिल हैं।"],
+  [["topic","session","cover","teach","विषय","सिखा","सेशन"], "Sessions cover AI and tech, live project demos, problem-solving, mentorship, soft skills, climate change, veganism and introspection.", "सेशन में AI और तकनीक, लाइव डेमो, समस्या-समाधान, मार्गदर्शन, सॉफ्ट स्किल्स, जलवायु परिवर्तन, वीगनिज़्म और आत्मचिंतन शामिल हैं।"],
   [["invite","book","host","request","बुला","बुक"], "Fill in the Host a session form at the bottom of the page, or WhatsApp +91 91116 43973.", "पेज के नीचे दिया फ़ॉर्म भरें, या +91 91116 43973 पर WhatsApp करें।"],
-  [["fee","cost","price","charge","duration","hours","how long","फीस","फ़ीस","समय","खर्च"], "Fees and duration aren’t listed yet. Please ask on WhatsApp: +91 91116 43973.", "फ़ीस और अवधि अभी तय करके नहीं लिखी गई है। कृपया WhatsApp पर पूछें: +91 91116 43973।"],
-  [["visit","college","school","campus","where","went","विज़िट","कहाँ","स्कूल","कॉलेज"], "We visited Satpuda Engineering College and Satpuda Valley School, Balaghat, on 24 October 2025.", "हम 24 अक्टूबर 2025 को सतपुड़ा इंजीनियरिंग कॉलेज और सतपुड़ा वैली स्कूल, बालाघाट गए थे।"],
-  [["shalini","founder","lead","team","run","कौन","शालिनी","संस्थापक"], "Shalini Ade, a B.Tech AIML student, leads Project Prism.", "Project Prism को B.Tech AIML की छात्रा शालिनी आडे चलाती हैं।"],
-  [["contact","phone","number","whatsapp","call","संपर्क","नंबर","फ़ोन","फोन"], "Call or WhatsApp +91 91116 43973.", "+91 91116 43973 पर कॉल या WhatsApp करें।"],
-  [["audience","student","class","grade","age","who for","छात्र","विद्यार्थी","कक्षा","क्लास"], "Sessions are for school and college students. The exact format is planned with the host for each visit. WhatsApp +91 91116 43973 to discuss.", "सेशन स्कूल और कॉलेज के विद्यार्थियों के लिए हैं। हर विज़िट का फ़ॉर्मेट होस्ट के साथ तय होता है। बात करने के लिए +91 91116 43973 पर WhatsApp करें।"],
-  [["online","offline","person","virtual","remote","ऑनलाइन","ऑफलाइन","ऑफ़लाइन"], "So far our sessions have been in person at schools and colleges. For online or other formats, please ask on WhatsApp: +91 91116 43973.", "अब तक हमारे सेशन स्कूल और कॉलेज में सामने बैठकर हुए हैं। ऑनलाइन या किसी और तरीके के लिए +91 91116 43973 पर WhatsApp करें।"],
-  [["size","many","how many","group","number of","कितने","बच्चे"], "Group size is flexible and decided with the host. WhatsApp +91 91116 43973 with your numbers.", "समूह का आकार होस्ट के साथ तय होता है। अपनी संख्या बताने के लिए +91 91116 43973 पर WhatsApp करें।"]
-];
-const CHIPS = [
-  ["Sessions","सेशन","what topics do sessions cover"],
-  ["Invite us","बुलाएँ","how can I invite you"],
-  ["Fees","फ़ीस","what is the fee"],
-  ["Contact","संपर्क","contact number"]
+  [["fee","cost","price","charge","duration","long","फीस","फ़ीस","समय"], "Fees and duration aren’t listed yet. Please ask on WhatsApp: +91 91116 43973.", "फ़ीस और अवधि अभी तय करके नहीं लिखी गई है। कृपया WhatsApp पर पूछें: +91 91116 43973।"],
+  [["visit","college","school","campus","where","विज़िट","कहाँ","स्कूल","कॉलेज"], "We visited Satpuda Engineering College and Satpuda Valley School, Balaghat, on 24 October 2025.", "हम 24 अक्टूबर 2025 को सतपुड़ा इंजीनियरिंग कॉलेज और सतपुड़ा वैली स्कूल, बालाघाट गए थे।"],
+  [["who","shalini","founder","कौन","शालिनी"], "Shalini Ade, a B.Tech AIML student, leads Project Prism.", "Project Prism को B.Tech AIML की छात्रा शालिनी आडे चलाती हैं।"],
+  [["contact","phone","number","whatsapp","संपर्क","नंबर"], "Call or WhatsApp +91 91116 43973.", "+91 91116 43973 पर कॉल या WhatsApp करें।"]
 ];
 const log = document.getElementById("log");
-const chips = document.getElementById("chips");
-function say(text, who, link){
+function say(text, who){
   const p = document.createElement("p");
   p.className = who || "";
   p.textContent = text;
-  if (link) {
-    p.append(" ");
-    const a = document.createElement("a");
-    a.href = link.href; a.target = "_blank"; a.rel = "noopener";
-    a.textContent = link.label;
-    p.append(a);
-  }
   log.append(p);
   log.scrollTop = log.scrollHeight;
 }
-function near(a, b){ // true if edit distance <= 1
-  if (a === b) return true;
-  if (Math.abs(a.length - b.length) > 1) return false;
-  let i = 0, j = 0, edits = 0;
-  while (i < a.length && j < b.length) {
-    if (a[i] === b[j]) { i++; j++; continue; }
-    if (++edits > 1) return false;
-    if (a.length > b.length) i++; else if (a.length < b.length) j++; else { i++; j++; }
-  }
-  return edits + (a.length - i) + (b.length - j) <= 1;
-}
-function hits(entry, words){
-  return entry[0].filter(k => words.some(w =>
-    w.startsWith(k) || (k.length >= 5 && w.length >= 5 && /^[a-z]+$/.test(k) && near(w.slice(0, k.length), k)) || (k.includes(" ") && words.join(" ").includes(k))
-  )).length;
-}
 function reply(q){
-  const hindi = lang === "hi" || /[ऀ-ॿ]/.test(q);
-  const words = q.toLowerCase().split(/[\s?.,!।]+/).filter(Boolean);
-  let best = null, top = 0;
-  for (const f of FAQ) { const n = hits(f, words); if (n > top) { top = n; best = f; } }
-  if (best) return { text: best[hindi ? 2 : 1] };
-  const msg = "Question from the Project Prism website: " + q;
-  return {
-    text: hindi ? "इसका जवाब मेरे पास नहीं है।" : "I don’t have an answer for that.",
-    link: { href: "https://wa.me/919111643973?text=" + encodeURIComponent(msg), label: hindi ? "अपना सवाल WhatsApp पर भेजें →" : "Send this question on WhatsApp →" }
-  };
+  const hindi = lang === "hi" || /[\u0900-\u097F]/.test(q);
+  const words = q.toLowerCase().split(/[\s?.,!।]+/);
+  const hit = FAQ.find(f => f[0].some(k => words.some(w => w.startsWith(k))));
+  if (hit) return hit[hindi ? 2 : 1];
+  return hindi ? "इसका जवाब मेरे पास नहीं है। कृपया +91 91116 43973 पर WhatsApp करें।" : "I don’t have an answer for that. Please WhatsApp +91 91116 43973.";
 }
-function ask(q){
-  say(q, "me");
-  const r = reply(q);
-  say(r.text, "", r.link);
-}
-function renderChips(){
-  chips.textContent = "";
-  for (const c of CHIPS) {
-    const b = document.createElement("button");
-    b.type = "button";
-    b.textContent = lang === "hi" ? c[1] : c[0];
-    b.onclick = () => ask(c[2]);
-    chips.append(b);
-  }
-}
-renderChips();
-document.getElementById("langBtn").addEventListener("click", renderChips);
 document.getElementById("chatBtn").onclick = e => {
   const c = document.getElementById("chat");
   c.hidden = !c.hidden;
@@ -456,8 +410,8 @@ document.getElementById("chatBtn").onclick = e => {
 document.getElementById("ask").onsubmit = e => {
   e.preventDefault();
   const i = document.getElementById("q");
-  const q = i.value.trim();
-  if (q) ask(q);
+  say(i.value, "me");
+  say(reply(i.value));
   i.value = "";
 };
 </script>

@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://adeshalini8-max.github.io/Project-Prism/sitemap.xml
